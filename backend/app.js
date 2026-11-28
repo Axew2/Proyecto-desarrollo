@@ -23,11 +23,18 @@ const reposong = new RepositorioCancion();
 const servicioSong = new serverSong(reposong);
 const canciones = crearrouterSong(servicioSong);
 /*------*/
+const ErrorHTTP = require("./Errores/errores")
+const Logger = require("./middlewares/logger")
 app.use(express.json());
+app.use(Logger)
 app.use("/api/auth", auth);
 app.use( "/api/artistas", artistas);
 app.use("/api/canciones", canciones)
 app.get("/api/prueba-auth", verificarToken, (req, res) => { res.status(200).json({ mensaje: "Token válido", usuarioId: req.usuario.id }); });
+app.use((req,res,next)=>{
+    const error= new ErrorHTTP("Ruta no encontrada", 404)
+    next(error);
+})
 app.use((error, req, res, next) => {
     console.error(error);
     if(error.name === "CastError"){
