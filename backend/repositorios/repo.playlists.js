@@ -24,7 +24,7 @@ class repoplaylists
     }
     async editar(id, usuarioId, cambios)
     {
-        const playlist = await Playlist.findOneAndUpdate( { _id: id, usuarioId: usuarioId }, { $set: { titulo: cambios.titulo, canciones: cambios.canciones } }, { new: true, runValidators: true } );
+        const playlist = await Playlist.findOneAndUpdate({ _id: id, usuarioId: usuarioId }, { $set: cambios }, { new: true, runValidators: true });
         return playlist;
     }
     async eliminar(id, usuarioId)
