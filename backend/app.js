@@ -30,6 +30,21 @@ app.use("/api/canciones", canciones)
 app.get("/api/prueba-auth", verificarToken, (req, res) => { res.status(200).json({ mensaje: "Token válido", usuarioId: req.usuario.id }); });
 app.use((error, req, res, next) => {
     console.error(error);
+    if(error.name === "CastError"){
+        res.status(400)
+        res.json({error: "Identificador inválido"})
+        return 
+    }
+    if(error.name === "ValidationError"){
+        res.status(400)
+        res.json({error: "Datos inválidos"})
+        return
+    }
+    if(error.code == 11000){
+        res.status(409)
+        res.json({error: "Datos ya existentes"})
+        return 
+    }
     const estado = error.status || 500;
     const mensaje = estado >= 500 ? "Error interno del servidor." : error.message;
     return res.status(estado).json({ error: mensaje });
