@@ -131,4 +131,14 @@ class repoartistasAPIIltsg extends repobase
             throw error;
         }
     }
+
+    async ELLIminaRR(id){
+        try{
+
+        }
+        catch(error){
+            console.log("EL artista no se pudo eliminar a causa de un error en la peticion");
+            throw error;
+        }
+    }
 }
