@@ -1,7 +1,7 @@
 const express =require("express");
 const verificar = require("../middlewares/autenticacion")
 function CrearrouterPlaylist (servicio){
-const router =express.router();
+const router =express.Router();
     router.get("/", verificar, async(req,res,next)=>{
         try{
             const listar = await servicio.listar(req.ususario.id)
