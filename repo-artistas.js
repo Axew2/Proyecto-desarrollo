@@ -120,7 +120,7 @@ class repoartistasAPIIltsg extends repobase
 
     async EDDitaR(artista){ // edicion del artista en el JSON <-- basti-
         try{
-            const EDDitaRarTIS = await fetch("/api/artista/", {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
+            const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
             
             if(!EDDitaRarTIS.ok){
                 throw new Error("Error al momento de la edicion del artista");
