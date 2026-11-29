@@ -104,7 +104,7 @@ class repoartistasAPIIltsg extends repobase
         
     }
 
-    async CREaaR(artista){ // creacion del artista en el JSON <-- basti
+    async CREEaaR(artista){ // creacion del artista en el JSON <-- basti
         try{
             const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(artista) });
             
@@ -114,6 +114,15 @@ class repoartistasAPIIltsg extends repobase
         }
         catch(error){
             console.error("Error en la creacion del artista:", error);
+            throw error;
+        }
+    }
+
+    async EDDitaR(artista){ // edicion del artista en el JSON <-- basti-
+        try{
+        }
+        catch(error){
+            console.error("Ocurrio un error al momento de editar el artista");
             throw error;
         }
     }
