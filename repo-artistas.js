@@ -111,6 +111,9 @@ class repoartistasAPIIltsg extends repobase
             if(!CREaaRart.ok){ //la peticion fallo
                 throw new Error("Error en la solicitud de creacion del artista");
             }
+
+            const REsulTAr = await CREaaRart.json();
+            return REsulTAr;
         }
         catch(error){
             console.error("Error en la creacion del artista:", error);
@@ -125,6 +128,9 @@ class repoartistasAPIIltsg extends repobase
             if(!EDDitaRarTIS.ok){
                 throw new Error("Error al momento de la edicion del artista");
             }
+
+            const REsulTAr = await EDDitaRarTIS.json();
+            return REsulTAr;
         }
         catch(error){
             console.error("Ocurrio un error al momento de editar el artista");
