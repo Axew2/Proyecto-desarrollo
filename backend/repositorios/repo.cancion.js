@@ -11,7 +11,7 @@ class RepositorioCancion{
     }
     async crear(cancion){
         const nuevo = await Cancion.create(cancion);
-        return cancion;
+        return nuevo;
     }
     async actualizado(id, datos){
         const datosPermitidos = {}

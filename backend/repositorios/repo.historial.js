@@ -15,5 +15,9 @@ class repohistorial
 
         return historial;
     }
+    async buscar(id){
+        const buscar = await Historial.findById(id)
+        return buscar;
+    }
 }
 module.exports = repohistorial;

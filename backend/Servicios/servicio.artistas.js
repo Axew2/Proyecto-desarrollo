@@ -1,3 +1,4 @@
+const ErrorHTTP =require ("../Errores/errores");
 class ServerArt{
     constructor(repositorio){
         this.repositorio =repositorio;
@@ -9,21 +10,17 @@ class ServerArt{
     async buscar(id){
         const buscado = await this.repositorio.buscar(id)
         if (!buscado){
-            const error = new Error("El artista no existe")
-            error.status = 404
-            throw error;
+            throw new ErrorHTTP("Artista no encontrado", 404);
         }
         return buscado;
     }
     async crear(artista){
         if (!artista || !artista.nombre){
-            const error =new Error("El artista necesita un nombre");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("El artista necesita un nombre", 400);
+
         }if(!artista || !Array.isArray(artista.generos)|| artista.generos.length === 0){
-            const error =new Error("El artista necesita al menos un genero");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("el artista necesita al menos un genero", 400);
+
         }if(!artista || !artista.id){
             artista.id = Date.now().toString()
         }
@@ -35,69 +32,47 @@ class ServerArt{
     }
     async actualizar(id, datos){
         if (!datos){
-            const error = new Error("Faltan los datos para modificar")
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("Faltan los datos para modificar", 400);
         }
         if (!datos || !datos.nombre){
-            const error =new Error("El artista necesita un nombre");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("EL artista necesita un nombre", 400);
         }
         if(!datos || !Array.isArray(datos.generos)|| datos.generos.length === 0){
-            const error =new Error("El artista necesita al menos un genero");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("El artista necesita al menos un genero", 400);
         }
         if (datos.id && datos.id !== id){
-            const error = new Error("La id no se puede modificar")
-            error.status = 400
-            throw error;
+            throw new ErrorHTTP("La id no se puede modificar", 400);
         }
         const act_artista = await this.repositorio.actualizar(id, datos);
         if(!act_artista){
-            const error = new Error("Artista no encontrado");
-            error.status = 404;
-            throw error;
+            throw new ErrorHTTP("Artista no encontrado", 404);
         }
         return act_artista;
     }
     async actualizarParcial(id, datos){
          if (!datos ||!Object.keys(datos).length ){
-            const error = new Error("Faltan los datos para modificar")
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("Faltan los datos para modificar", 400);
         }
         if (Object.hasOwn(datos, "nombre")){
         if (!datos || !datos.nombre){
-            const error =new Error("El artista necesita un nombre");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("El artitsta necesita un nombre", 400);
         }}
         if (Object.hasOwn(datos, "generos")){
         if(!datos || !Array.isArray(datos.generos)|| datos.generos.length === 0){
-            const error =new Error("El artista necesita al menos un genero");
-            error.status = 400;
-            throw error;
+            throw new ErrorHTTP("El artista necesita al  menos un genero", 400);
         }}
         if (Object.hasOwn(datos, "id")){
-            const error = new Error("La id no se puede modificar")
-            error.status = 400
-            throw error;
+            throw new ErrorHTTP("la Id no se puede modificar", 400);
         }const actp_artista =await this.repositorio.actualizarParcial(id, datos);
         if(!actp_artista){
-             const error = new Error("Artista no encontrado");
-            error.status = 404;
-            throw error;
+            throw new ErrorHTTP("Artista no encontrad", 404);
         }
         return actp_artista;
     } 
     async eliminar(id){
         const eliminar = await this.repositorio.eliminar(id)
         if (!eliminar){
-            const error = new Error("La id no existe")
-            error.status = 404
-            throw error;
+            throw new ErrorHTTP("La id no existe", 404);
         }
         return eliminar
     }
