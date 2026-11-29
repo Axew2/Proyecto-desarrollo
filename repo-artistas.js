@@ -120,6 +120,7 @@ class repoartistasAPIIltsg extends repobase
 
     async EDDitaR(artista){ // edicion del artista en el JSON <-- basti-
         try{
+            const EDDitaRarTIS = await fetch("/api/artista/", {method: "PUT"}); 
         }
         catch(error){
             console.error("Ocurrio un error al momento de editar el artista");
