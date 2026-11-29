@@ -23,7 +23,7 @@ class splaylists
             error.status = 404;
             throw error;
         }if (playlist.usuarioId.toString() !== usuarioId){
-            throw ErrorHTTP("La playlist pertenece a otro usuario",403)
+            throw  new ErrorHTTP("La playlist pertenece a otro usuario",403)
         }
         return playlist;      
         
@@ -90,7 +90,7 @@ class splaylists
         {
             actualizaciones.canciones = cambios.canciones;
         }
-        
+        await this.buscar(id, usuarioId);
         const playlist = await this.repouserplay.editar( id, usuarioId, actualizaciones );
 
         if (!playlist)
@@ -105,6 +105,7 @@ class splaylists
 
     async eliminar(id, usuarioId)
     {
+        await this.buscar(id,usuarioId);
         const playlist = await this.repouserplay.eliminar(id, usuarioId);
         if (!playlist)
         {
