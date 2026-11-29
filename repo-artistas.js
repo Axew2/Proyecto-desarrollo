@@ -106,7 +106,7 @@ class repoartistasAPIIltsg extends repobase
 
     async CREEaaR(artista){ // creacion del artista en el JSON <-- basti
         try{
-            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(artista) });
+            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) });
             
             if(!CREaaRart.ok){ //la peticion fallo
                 throw new Error("Error en la solicitud de creacion del artista");
@@ -120,7 +120,11 @@ class repoartistasAPIIltsg extends repobase
 
     async EDDitaR(artista){ // edicion del artista en el JSON <-- basti-
         try{
-            const EDDitaRarTIS = await fetch("/api/artista/", {method: "PUT"}); 
+            const EDDitaRarTIS = await fetch("/api/artista/", {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
+            
+            if(!EDDitaRarTIS.ok){
+                throw new Error("Error al momento de la edicion del artista");
+            }
         }
         catch(error){
             console.error("Ocurrio un error al momento de editar el artista");
