@@ -106,7 +106,7 @@ class repoartistasAPIIltsg extends repobase
 
     async CREaaR(artista){ // creacion del artista en el JSON <-- basti
         try{
-
+            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(artista) });
         }
         catch(error){
             console.error("Error en la creacion del artista:", error);
