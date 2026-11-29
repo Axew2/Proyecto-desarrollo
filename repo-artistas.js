@@ -88,7 +88,7 @@ class repoartistasAPIIltsg extends repobase
     async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti
             
         try{            
-            const LisTARtis = await fetch("https://jsonplaceholder.typicode.com/users");
+            const LisTARtis = await fetch("/api/artistas");
             
             if(!LisTARtis.ok){ //la peticion fallo 
                 throw new Error("Error en la solicitud de los artistas ");
@@ -102,5 +102,15 @@ class repoartistasAPIIltsg extends repobase
             throw error;
         }
         
+    }
+
+    async CREaaR(artista){ // creacion del artista en el JSON <-- basti
+        try{
+
+        }
+        catch(error){
+            console.error("Error en la creacion del artista:", error);
+            throw error;
+        }
     }
 }
