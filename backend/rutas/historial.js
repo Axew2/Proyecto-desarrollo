@@ -20,6 +20,15 @@ const router = express.Router();
             next(error);
         }
     })
+    router.get("/:id", verificar, async(req,res,next)=>{
+        try{
+            const buscar = await servicio.buscar(req.params.id, req.usuario.id)
+            res.status (200)
+            res.json(buscar)
+        }catch(error){
+            next(error)
+        }
+    })
     return router;
 }
 module.exports= CrearrotuerHistory;
