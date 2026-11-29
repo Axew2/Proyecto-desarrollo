@@ -104,7 +104,7 @@ class repoartistasAPIIltsg extends repobase
         
     }
 
-    async CREEaaR(artista){ // creacion del artista en el JSON <-- basti
+    async crear(artista){ // creacion del artista en el JSON <-- basti
         try{
             const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) });
             
@@ -118,7 +118,7 @@ class repoartistasAPIIltsg extends repobase
         }
     }
 
-    async EDDitaR(artista){ // edicion del artista en el JSON <-- basti-
+    async editar(artista){ // edicion del artista en el JSON <-- basti-
         try{
             const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
             
@@ -132,9 +132,12 @@ class repoartistasAPIIltsg extends repobase
         }
     }
 
-    async ELLIminaRR(id){
+    async eliminar(id){
         try{
-
+            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE", headers: {"Content-type": "application/json"}});
+            if(!ELLIminaRRarTIS.ok){
+                throw new Error("Error al momento de eliminar el artista");
+            }    
         }
         catch(error){
             console.log("EL artista no se pudo eliminar a causa de un error en la peticion");
