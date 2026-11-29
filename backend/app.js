@@ -25,11 +25,20 @@ const canciones = crearrouterSong(servicioSong);
 /*------*/
 const ErrorHTTP = require("./Errores/errores")
 const Logger = require("./middlewares/logger")
+/*Historial*/
+const RepositorioHistorial=require("./repositorios/repo.historial");
+const shistorial =require("./Servicios/servicio.historial");
+const CrearrouterHistory =require("./rutas/historial")
+const repohistorial = new RepositorioHistorial();
+const servicioHistorial = new shistorial(repohistorial);
+const historial = CrearrouterHistory(servicioHistorial);
+/*-------*/
 app.use(express.json());
 app.use(Logger)
 app.use("/api/auth", auth);
 app.use( "/api/artistas", artistas);
-app.use("/api/canciones", canciones)
+app.use("/api/canciones", canciones);
+app.use("/api/historial",historial);
 app.get("/api/prueba-auth", verificarToken, (req, res) => { res.status(200).json({ mensaje: "Token válido", usuarioId: req.usuario.id }); });
 app.use((req,res,next)=>{
     const error= new ErrorHTTP("Ruta no encontrada", 404)
