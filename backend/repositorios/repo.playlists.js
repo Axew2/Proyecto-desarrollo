@@ -2,7 +2,7 @@ const Playlist = require("../modelos/playlist.js");
 
 
 // Funciona como un repositorio normal que se encarga de definir los métodos utilizados, listar por usuario, buscar por id usuario, crear, editar, eliminar.
-class repoplaylists
+class RepositorioPlaylist
 {
     async lpusuario(usuarioId)
     {
@@ -33,4 +33,4 @@ class repoplaylists
         return playlist;
     }
 }
-module.exports = repoplaylists;
+module.exports = RepositorioPlaylist;

@@ -1,5 +1,5 @@
 // Servicio común también, se encarga de realizar las acciones básicas encargándose de que cada una sea válida y enviando los respectivos códigos de errores.
-
+const ErrorHTTP =require("../Errores/errores")
 class splaylists
 {
     constructor(repouserplay)
@@ -15,15 +15,18 @@ class splaylists
 
     async buscar(id, usuarioId)
     {
-        const playlist = await this.repouserplay.bpidusuario(id, usuarioId);
+        const playlist = await this.repouserplay.buscar(id);
 
         if (!playlist)
         {
             const error = new Error("Playlist no encontrada.");
             error.status = 404;
             throw error;
+        }if (playlist.usuarioId.toString() !== usuarioId){
+            throw ErrorHTTP("La playlist pertenece a otro usuario",403)
         }
-        return playlist;
+        return playlist;      
+        
     }
 
     async crear(titulo, canciones, usuarioId)
@@ -69,7 +72,7 @@ class splaylists
             error.status = 400;
             throw error;
         }
-
+    
         if (cambios.canciones !== undefined && (!Array.isArray(cambios.canciones) || cambios.canciones.some(cancion => typeof cancion !== "string")))
         {
             const error = new Error("Las canciones deben ser una lista de identificadores.");
@@ -87,7 +90,7 @@ class splaylists
         {
             actualizaciones.canciones = cambios.canciones;
         }
-
+        
         const playlist = await this.repouserplay.editar( id, usuarioId, actualizaciones );
 
         if (!playlist)
