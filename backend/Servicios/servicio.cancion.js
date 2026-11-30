@@ -31,10 +31,10 @@ class ServerSong{
         if (!datos || !datos.titulo){
             throw new ErrorHTTP("La cancion necesita un titulo",400);
         }
-        if(!datos || datos.artista){
+        if(!datos || !datos.artista){
             throw new ErrorHTTP("La cancion necesita un artista",400);
         }
-        if (OBject.hasOwn(datos, "_id")){
+        if (Object.hasOwn(datos, "_id")){
             throw new ErrorHTTP("La id no se puede modificar",400);
         }
         const act_cancion = await this.repositorio.actualizar(id, datos);

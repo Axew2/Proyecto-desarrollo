@@ -13,7 +13,7 @@ class RepositorioCancion{
         const nuevo = await Cancion.create(cancion);
         return nuevo;
     }
-    async actualizado(id, datos){
+    async actualizar(id, datos){
         const datosPermitidos = {}
         const datosaEliminar = {}
         if(Object.hasOwn(datos, "titulo")){
@@ -53,8 +53,8 @@ class RepositorioCancion{
         }else{
             datosPermitidos.activo = true
         }
-        const actualizado = await Cancion.findByIdAndUpdate(id, {$set:datosPermitidos, $unset: datosaEliminar}, {new: true, runValidators: true})
-        return actualizado;
+        const actualizar = await Cancion.findByIdAndUpdate(id, {$set:datosPermitidos, $unset: datosaEliminar}, {new: true, runValidators: true})
+        return actualizar;
     }
     async actualizarParcial(id, datos){
         const datosPermitidos = {}
@@ -79,7 +79,7 @@ class RepositorioCancion{
         return actualizarParcial;
     }
     async eliminar(id){
-        const eliminar = await Cancion.findByIdandDelete( id );
+        const eliminar = await Cancion.findByIdAndDelete( id );
         return eliminar;
     } 
 

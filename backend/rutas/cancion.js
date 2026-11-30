@@ -32,7 +32,7 @@ const router = express.Router();
     })
        router.put("/:id",verificar, async(req, res, next)=>{
         try{
-        const actualizar = await servicio.actualizar(req.params.id, req.body);
+        const actualizar= await servicio.actualizar(req.params.id, req.body);
         res.status(200);
         res.json(actualizar);
         }catch(error){

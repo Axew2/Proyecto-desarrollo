@@ -4,7 +4,7 @@ function CrearrouterPlaylist (servicio){
 const router =express.Router();
     router.get("/", verificar, async(req,res,next)=>{
         try{
-            const listar = await servicio.listar(req.ususario.id)
+            const listar = await servicio.listar(req.usuario.id)
             res.json(listar)
         }catch(error){
             next (error)
@@ -12,7 +12,7 @@ const router =express.Router();
     })
     router.get("/:id", verificar, async(req,res,next)=>{
         try{
-            const buscar = await servicio.buscar(req.params.id, req.ususario.id)
+            const buscar = await servicio.buscar(req.params.id, req.usuario.id)
             res.json(buscar)
         }catch(error){
             next (error)
@@ -20,7 +20,7 @@ const router =express.Router();
     })
     router.post("/", verificar, async(req,res,next)=>{
         try{
-            const crear = await servicio.crear(req.body.titulo, req.body.canciones, req.ususario.id)
+            const crear = await servicio.crear(req.body.titulo, req.body.canciones, req.usuario.id)
             res.status(201)
             res.set("Location", "/api/playlists/" + crear._id)
             res.json(crear)
@@ -30,7 +30,7 @@ const router =express.Router();
     })
     router.put("/:id", verificar, async(req,res,next)=>{
         try {
-            const editar = await servicio.editar(req.params.id, req.ususario.id, req.body);
+            const editar = await servicio.editar(req.params.id, req.usuario.id, req.body);
             res.json(editar)
         }catch(error){
             next(error)
@@ -38,7 +38,7 @@ const router =express.Router();
     })
     router.delete("/:id", verificar, async(req,res,next)=>{
         try{
-            await servicio.eliminar(req.params.id, req .ususario.id)
+            await servicio.eliminar(req.params.id, req .usuario.id)
             res.status(204)
             res.send()
         }catch(error){

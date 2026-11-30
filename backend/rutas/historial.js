@@ -13,8 +13,9 @@ const router = express.Router();
     }); 
     router.post("/",verificar, async(req,res,next)=>{
         try {
-            const registrar =await servicio.registrar(req.body.cancionId, req.body.titulo, req.body.artista, req.bodyalbum, req.usuario.Id)
+            const registrar =await servicio.registrar(req.body.cancionId, req.body.titulo, req.body.artista, req.body.album, req.usuario.id)
             res.status (201)
+            res.set("Location", "/api/historial/" + registrar._id);
             res.json(registrar)
         }catch(error){
             next(error);
