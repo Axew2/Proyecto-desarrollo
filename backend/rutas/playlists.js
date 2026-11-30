@@ -54,7 +54,7 @@ function crouterplay(splaylists)
     router.put("/:id", async(req, res, next) => {
         try
         {
-            const playlist = await splaylists.editar(req.params.id, req.usuario.id, req.body);
+            const playlist = await splaylists.reemplazar(req.params.id, req.usuario.id, req.body);
             return res.status(200).json(playlist);
         }
         catch (error)
@@ -63,7 +63,7 @@ function crouterplay(splaylists)
         }
     });
 
-    // Patch modifica algunas cosas muy especificas de una playlist, de momento es igual a la anterior, pendiente a modificación.
+    // (Patch modificación realizada.) Patch puede modificar campos de una playlist sin reemplazar toda su info.
     router.patch("/:id", async(req, res, next) => {
         try
         {

@@ -33,6 +33,10 @@ app.use("/api/historial", historial);
 app.get("/api/prueba-auth", verificarToken, (req, res) => { res.status(200).json({ mensaje: "Token válido", usuarioId: req.usuario.id }); });
 app.use((error, req, res, next) => {
     console.error(error);
+    if (error.type === "entity.parse.failed")
+    {
+        return res.status(400).json({ error: "El JSON enviado no tiene un formato válido." });
+    }
     const estado = error.status || 500;
     const mensaje = estado >= 500 ? "Error interno del servidor." : error.message;
     return res.status(estado).json({ error: mensaje });
