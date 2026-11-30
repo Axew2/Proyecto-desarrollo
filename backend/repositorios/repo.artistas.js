@@ -16,20 +16,32 @@ class RepositorioART{
     }
     async actualizar(id, datos){
         const datosPermitidos = {};
+        const datosaEliminar ={};
         if(Object.hasOwn(datos, "nombre")){
             datosPermitidos.nombre = datos.nombre;
         }if(Object.hasOwn(datos, "generos")){
             datosPermitidos.generos= datos.generos;
         }if(Object.hasOwn(datos, "imagen")){
             datosPermitidos.imagen= datos.imagen;
-        }if(Object.hasOwn(datos, "biografia")){
-            datosPermitidos.biografia= datos.biografia;
-        }if(Object.hasOwn(datos, "activo")){
-            datosPermitidos.activo= datos.activo;
-        }if(Object.hasOwn(datos, "descripcion")){
-            datosPermitidos.descripcion= datos.descripcion;
+        }else{
+            datosaEliminar.imagen= "";
         }
-        const actualizado = await Artista.findOneAndUpdate({id: id}, datosPermitidos, {new: true, runValidators: true});
+        if(Object.hasOwn(datos, "biografia")){
+            datosPermitidos.biografia= datos.biografia;
+        }else{
+            datosaEliminar.biografia="";
+        }
+        if(Object.hasOwn(datos, "activo")){
+            datosPermitidos.activo= datos.activo;
+        }else{
+            datosPermitidos.activo= true;
+        }
+        if(Object.hasOwn(datos, "descripcion")){
+            datosPermitidos.descripcion= datos.descripcion;
+        }else{
+            datosaEliminar.descripcion = "";
+        }
+        const actualizado = await Artista.findOneAndUpdate({id: id}, {$set:datosPermitidos,$unset:datosaEliminar}, {new: true, runValidators: true});
         return actualizado;
 
     }
