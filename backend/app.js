@@ -4,7 +4,6 @@ const RepositorioArt= require("./repositorios/repo.artistas");
 const crearrouterart =require ("./rutas/artistas");
 const repositorio = new RepositorioArt();
 const servicio = new servicioArtistas(repositorio);
-const verificarToken = require("./middlewares/autenticacion");
 const artistas =crearrouterart(servicio);
 const repousuarioss = require("./repositorios/repo.usuarios");
 const sauthh = require("./Servicios/servicio.auth");
@@ -25,18 +24,38 @@ const playlists = crouterplay(servplay);
 const repohist = new repohistorial();
 const servhist = new shistorial(repohist);
 const historial = crouterhistorial(servhist);
+app.use((req, res, next) => { console.log(`${req.method} ${req.originalUrl}`); next(); });
 app.use(express.json());
 app.use("/api/auth", auth);
 app.use( "/api/artistas", artistas);
 app.use("/api/playlists", playlists);
 app.use("/api/historial", historial);
-app.get("/api/prueba-auth", verificarToken, (req, res) => { res.status(200).json({ mensaje: "Token válido", usuarioId: req.usuario.id }); });
+app.use((req, res, next) => {
+    const error = new Error("Ruta no encontrada.");
+    error.status = 404;
+    next(error);
+});
 app.use((error, req, res, next) => {
     console.error(error);
     if (error.type === "entity.parse.failed")
     {
         return res.status(400).json({ error: "El JSON enviado no tiene un formato válido." });
     }
+
+    if (error.name === "ValidationError" || error.name === "CastError")
+    {
+        return res.status(400).json({
+            error: "Los datos enviados no son válidos."
+        });
+    }
+
+    if (error.code === 11000)
+    {
+        return res.status(409).json({
+            error: "Ya existe un registro con esos datos."
+        });
+    }
+
     const estado = error.status || 500;
     const mensaje = estado >= 500 ? "Error interno del servidor." : error.message;
     return res.status(estado).json({ error: mensaje });

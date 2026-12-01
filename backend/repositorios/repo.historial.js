@@ -15,5 +15,11 @@ class repohistorial
 
         return historial;
     }
+    async bpidusuario(id, usuarioId)
+    {
+        const reproduccion = await Historial.findOne({ _id: id, usuarioId: usuarioId });
+
+        return reproduccion;
+    }
 }
 module.exports = repohistorial;

@@ -22,13 +22,26 @@ function crouterhistorial(shistorial)
         }
     });
 
+    // Permite consultar una reproducción específica gracias al "/:id".
+    router.get("/:id", async(req, res, next) => {
+        try
+        {
+            const reproduccion = await shistorial.buscar( req.params.id, req.usuario.id );
+            return res.status(200).json(reproduccion);
+        }
+        catch (error)
+        {
+            next(error);
+        }
+    });
+
     // Aquí lo que hace este método Post es registrar las nuevas canciones que escuche y las ancle al usuario del token.
     router.post("/", async(req, res, next) => {
         try
         {
             const { cancionId, titulo, artista, album } = req.body || {};
             const historial = await shistorial.registrar(cancionId, titulo, artista, album, req.usuario.id);
-            return res.status(201).json(historial);
+            return res.status(201).location(`/api/historial/${historial.id}`).json(historial);
         }
         catch (error)
         {

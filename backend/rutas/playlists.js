@@ -42,7 +42,7 @@ function crouterplay(splaylists)
         {
             const {titulo, canciones} = req.body || {};
             const playlist = await splaylists.crear(titulo, canciones, req.usuario.id);
-            return res.status(201).json(playlist);
+            return res.status(201).location(`/api/playlists/${playlist.id}`).json(playlist);
         }
         catch (error)
         {
@@ -94,3 +94,7 @@ function crouterplay(splaylists)
 }
 
 module.exports = crouterplay;
+
+
+// Cambio realizado en POST (30/11, 22:22), ahora al crear una playlist  Mongo DB geneera su identificador, devuelve 201 al crear una,
+// y con location el server informa donde poder consultar eso con el GET.
