@@ -140,7 +140,7 @@ class repoartistasAPIIltsg extends repobase
 
     async eliminar(id){
         try{
-            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE", headers: {"Content-type": "application/json"}});
+            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE"}); // el header no era necesario, porque solo quiero elimnar la id mediante la URL <-- basti
             if(!ELLIminaRRarTIS.ok){
                 throw new Error("Error al momento de eliminar el artista");
             }    
