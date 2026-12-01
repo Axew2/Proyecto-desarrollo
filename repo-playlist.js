@@ -121,18 +121,38 @@ class repoplaylistsls extends repobase
 
 class repoplaylistsAPIII extends repobase{
     async listar(){
+        try{
+            const liSTARplayLISt = await fetch("/api/playlists/");
+        }
+        catch(error){
 
+        }
     }
 
     async crear(cplaylists){
+        try{
 
+        }
+        catch(error){
+
+        }
     }
 
     async editar(actualizarplay){
+        try{
 
+        }
+        catch(error){
+
+        }
     }
 
     async eliminar(id){
-        
+        try{
+
+        }
+        catch(error){
+            
+        }
     }
 }
