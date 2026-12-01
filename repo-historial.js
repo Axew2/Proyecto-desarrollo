@@ -45,12 +45,20 @@ class repohistorialAPIII extends repobase{
         }
     }
 
-    async crear(){
+    async crear(reproduccion){
         try{
+            const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(reproduccion)});
 
+            if(!CReaAhisTORIAL.ok){
+                throw new Error("No fue posible registrar la reproduccion en el historial");
+            }
+            
+            const REsulTAr = await CReaAhisTORIAL.json();
+            return REsulTAr;
         }
         catch(error){
-
+            console.log("Ocurrio un error al intentar registrar la reproduccion");
+            throw error;
         }
     }
 }
