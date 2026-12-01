@@ -30,10 +30,18 @@ class repohistorialls extends repobase
 class repohistorialAPIII extends repobase{
     async listar(){
         try{
+            const LIstAhisTORIAL = await fetch("/api/historial");
 
+            if(!LIstAhisTORIAL.ok){
+                throw new Error("No fue posible obtener los registros de historial");
+            }
+
+            const REsulTAr = await LIstAhisTORIAL.json();
+            return REsulTAr;
         }
         catch(error){
-
+            console.log("A causa del siguiente error, no se logro obtener la peticion", error);
+            throw error;
         }
     }
 
@@ -42,7 +50,7 @@ class repohistorialAPIII extends repobase{
 
         }
         catch(error){
-            
+
         }
     }
 }
