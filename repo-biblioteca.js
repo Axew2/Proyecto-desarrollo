@@ -101,4 +101,14 @@ class repobibliotecaAPIII extends repobase{
             throw error;
         }
     }
+
+    async editar(cancion){
+        try{
+
+        }
+        catch(error){
+            console.log("Aparecio un error que impidio la consulta o accion solicitada", error);
+            throw error;
+        }
+    }
 }
