@@ -26,3 +26,23 @@ class repohistorialls extends repobase
         return reproduccion;
     }
 }
+
+class repohistorialAPIII extends repobase{
+    async listar(){
+        try{
+
+        }
+        catch(error){
+
+        }
+    }
+
+    async crear(){
+        try{
+
+        }
+        catch(error){
+            
+        }
+    }
+}
