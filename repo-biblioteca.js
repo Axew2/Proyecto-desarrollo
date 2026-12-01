@@ -119,4 +119,18 @@ class repobibliotecaAPIII extends repobase{
         }
     }
 
+    async eliminar(id){
+        try{
+            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE"});
+            
+            if(!ELIminAcanciBIBLIO.ok){
+                throw new Error("No fue posible eliminar la cancion de biblioteca");
+            }
+        }
+        catch(error){
+            console.log("Error al momento de intentar eliminar la cancion");
+            throw error;
+        }
+    }
+
 }
