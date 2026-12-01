@@ -123,9 +123,17 @@ class repoplaylistsAPIII extends repobase{
     async listar(){
         try{
             const liSTARplayLISt = await fetch("/api/playlists/");
+
+            if(!liSTARplayLISt.ok){
+                throw new Error("Debido a un error no fue posible obtener ");
+            }
+
+            const REsulTAr = await liSTARplayLISt.json();
+            return REsulTAr;
         }
         catch(error){
-
+            console.log("No se logro recibir la playlist");
+            throw error;
         }
     }
 
@@ -152,7 +160,7 @@ class repoplaylistsAPIII extends repobase{
 
         }
         catch(error){
-            
+
         }
     }
 }
