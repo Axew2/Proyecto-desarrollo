@@ -156,19 +156,32 @@ class repoplaylistsAPIII extends repobase{
 
     async editar(actualizarplay){
         try{
+            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(actualizarplay)});
+            
+            if(!EDItoplayLISt.ok){
+                throw new Error("Mal funcionaminento dentro del metodo a raiz de un error");
+            }
 
+            const REsulTAr = await EDItoplayLISt.json(); 
+            return REsulTAr;
         }
         catch(error){
-            
+            console.log("Por el resultado de un error, no es factible utilizar el metodo");
+            throw error;
         }
     }
 
     async eliminar(id){
         try{
-
+            const ELiminA = await fetch("/api/playlists/" + id, {method: "DELETE"});
+            
+            if(!ELiminA.ok){
+                throw new Error("Por algun error en el metodo o en la consulta, no se pudo eliminar la playlist");
+            }
         }
         catch(error){
-
+            console.log("Ocurrio un problema y no es probable realizar la peticion");
+            throw error;
         }
     }
 }
