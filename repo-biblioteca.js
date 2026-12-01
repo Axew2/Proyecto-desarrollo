@@ -71,6 +71,12 @@ class repobibliotecaAPIII extends repobase{
     async listar(){
         try{
             const CReaARlisBIBLIO = await fetch("/api/canciones");
+
+            if(!CReaARlisBIBLIO.ok){
+                throw new error("Erro al momento de consultar a la biblioteca");
+            }
+
+            const REsulTAr = await CReaARlisBIBLIO.json();
         }
         catch(error){
             console.error("No se pudp obtener la lista en biblioteca debido a error:", error);
