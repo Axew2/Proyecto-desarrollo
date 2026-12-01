@@ -104,11 +104,19 @@ class repobibliotecaAPIII extends repobase{
 
     async editar(cancion){
         try{
+            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)}); 
+            
+            if(!EdiTORcanciBIBLIO.ok){
+                throw new Error("No es posible ejecutar la llamada");
+            }
 
+            const REsulTAr = await EdiTORcanciBIBLIO.json();
+            return REsulTAr;
         }
         catch(error){
             console.log("Aparecio un error que impidio la consulta o accion solicitada", error);
             throw error;
         }
     }
+
 }
