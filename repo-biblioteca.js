@@ -66,3 +66,15 @@ class repobibliotecals extends repobase
         throw new Error("Cancion no encontrada/disponible.")
     }
 }
+
+class repobibliotecaAPIII extends repobase{
+    async listar(){
+        try{
+            const CReaARlisBIBLIO = await fetch("/api/canciones");
+        }
+        catch(error){
+            console.error("No se pudp obtener la lista en biblioteca debido a error:", error);
+            throw error;
+        }
+    }
+}
