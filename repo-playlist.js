@@ -122,7 +122,7 @@ class repoplaylistsls extends repobase
 class repoplaylistsAPIII extends repobase{
     async listar(){
         try{
-            const liSTARplayLISt = await fetch("/api/playlists/");
+            const liSTARplayLISt = await fetch("/api/playlists");
 
             if(!liSTARplayLISt.ok){
                 throw new Error("Debido a un error no fue posible obtener ");
@@ -139,10 +139,18 @@ class repoplaylistsAPIII extends repobase{
 
     async crear(cplaylists){
         try{
+            const CReARplayLISt = await fetch("/api/playlists", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cplaylists)});
 
+            if(!CReARplayLISt.ok){
+                throw new Error("A causa de un error no fue posible ejecutar el metodo crearplaylist");
+            }
+
+            const REsulTAr = await CReARplayLISt.json();
+            return REsulTAr;
         }
         catch(error){
-
+            console.log("Ocurrio un error, no se puede continuar con la peticion");
+            throw error;
         }
     }
 
@@ -151,7 +159,7 @@ class repoplaylistsAPIII extends repobase{
 
         }
         catch(error){
-
+            
         }
     }
 
