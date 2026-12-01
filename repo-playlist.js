@@ -118,3 +118,21 @@ class repoplaylistsls extends repobase
         return eplaylist;
     }
 }
+
+class repoplaylistsAPIII extends repobase{
+    async listar(){
+
+    }
+
+    async crear(cplaylists){
+
+    }
+
+    async editar(actualizarplay){
+
+    }
+
+    async eliminar(id){
+        
+    }
+}
