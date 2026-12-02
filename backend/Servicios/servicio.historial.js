@@ -1,6 +1,7 @@
 // Servicio bastante deducible, se asegura de verificar que todos los datos cumplan con los estándares, si no lo hace, se le da
 // una alerta de su respectivo error, cuando termina de verificar, efectua la acción. (dea, efectua la acción, ese lenguaje técnico).
-const ErrorHTTP = require ("../Errores/errores")
+const ErrorApp = require("../errores/ErrorApp");
+
 class shistorial
 {
     constructor(repohistorial)
@@ -43,15 +44,30 @@ class shistorial
         const historial = await this.repohistorial.lpusuario(usuarioId);
         return historial;
     }
-    async buscar(id, usuarioId){
-        const buscar = await this.repohistorial.buscar(id)
-        if (buscar == null){
-            throw new ErrorHTTP("El historial no se pudo encontrar  ", 404)
+    async buscar(id, usuarioId)
+    {
+        if (!usuarioId)
+        {
+            throw new ErrorApp("Usuario no autenticado.", 401);
         }
-        if(buscar.usuarioId.toString() !== usuarioId){
-            throw new ErrorHTTP("No tienes permitido acceder a este registro", 403);
+
+        if (typeof id !== "string" || !/^[0-9a-fA-F]{24}$/.test(id))
+        {
+            throw new ErrorApp("El ID de la reproducción no es válido.", 400);
         }
-        return buscar;
+
+        const reproduccion = await this.repohistorial.bpidusuario(id, usuarioId);
+
+        if (!reproduccion)
+        {
+            throw new ErrorApp("Reproducción no encontrada.", 404);
+        }
+
+        return reproduccion;
     }
 }
 module.exports = shistorial;
+
+/* Cambio realizado el (30-11); Añadadida la función de buscar que permite buscar que basicamente consiste en
+consultar o buscar como dice el nombre vaya, información especifica mediante el ID que se le otorgue. Agregado al código 
+la interacción con ErrorApp de igual manera para facilitar la muestra de errores y sus respectivos códigos.*/
