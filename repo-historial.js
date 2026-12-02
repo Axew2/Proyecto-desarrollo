@@ -30,7 +30,8 @@ class repohistorialls extends repobase
 class repohistorialAPIII extends repobase{
     async listar(){
         try{
-            const LIstAhisTORIAL = await fetch("/api/historial");
+            const GuArdaToKen = localStorage.getItem("Token");
+            const LIstAhisTORIAL = await fetch("/api/historial", {headers:{"Authorization":"Bearer " + GuArdaToKen}});
 
             if(!LIstAhisTORIAL.ok){
                 throw new Error("No fue posible obtener los registros de historial");
@@ -47,7 +48,8 @@ class repohistorialAPIII extends repobase{
 
     async crear(reproduccion){
         try{
-            const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(reproduccion)});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(reproduccion)});
 
             if(!CReaAhisTORIAL.ok){
                 throw new Error("No fue posible registrar la reproduccion en el historial");

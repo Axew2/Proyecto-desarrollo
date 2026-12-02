@@ -70,7 +70,8 @@ class repobibliotecals extends repobase
 class repobibliotecaAPIII extends repobase{
     async listar(){
         try{
-            const CReaARlisBIBLIO = await fetch("/api/canciones");
+            const GuARdaToken = localStorage.getItem("Token");
+            const CReaARlisBIBLIO = await fetch("/api/canciones", {headers:{"Authorization":"Bearer " + GuARdaToken}});
 
             if(!CReaARlisBIBLIO.ok){
                 throw new Error("Erro al momento de consultar a la biblioteca");
@@ -87,7 +88,8 @@ class repobibliotecaAPIII extends repobase{
 
     async crear(cancion){
         try{
-            const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)});
 
             if(!CreAcanciBILIO.ok){
                 throw new Error("No es posble la creacion de la cancion");
@@ -104,7 +106,8 @@ class repobibliotecaAPIII extends repobase{
 
     async editar(cancion){
         try{
-            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)}); 
+            const GuArdaToKen = localStorage.getItem("Token");
+            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)}); 
             
             if(!EdiTORcanciBIBLIO.ok){
                 throw new Error("No es posible ejecutar la llamada");
@@ -121,7 +124,8 @@ class repobibliotecaAPIII extends repobase{
 
     async eliminar(id){
         try{
-            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE"});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE", headers:{"Authorization":"Bearer " + GuArdaToKen}});
             
             if(!ELIminAcanciBIBLIO.ok){
                 throw new Error("No fue posible eliminar la cancion de biblioteca");
