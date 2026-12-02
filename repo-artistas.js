@@ -95,7 +95,8 @@ class repoartistasAPIIltsg extends repobase
             }
 
             if(!LisTARtis.ok){ //la peticion fallo 
-                throw new Error("Error en la solicitud de los artistas ");
+                const ErROrMEnsa = await LisTARtis.json(); //ahora envia un mensaje tipo token expirado en lugar del generico que cree antes, es recibido del backend<--basti 
+                throw new Error(ErROrMEnsa.error);
             }
             
             const REsulTAr = await LisTARtis.json();
@@ -117,7 +118,8 @@ class repoartistasAPIIltsg extends repobase
             }
 
             if(!CREaaRart.ok){ //la peticion fallo
-                throw new Error("Error en la solicitud de creacion del artista");
+                const ErROrMEnsa = await CREaaRart.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await CREaaRart.json();
@@ -139,7 +141,8 @@ class repoartistasAPIIltsg extends repobase
             }
 
             if(!EDDitaRarTIS.ok){
-                throw new Error("Error al momento de la edicion del artista");
+                const ErROrMEnsa = await EDDitaRarTIS.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await EDDitaRarTIS.json();
@@ -161,7 +164,8 @@ class repoartistasAPIIltsg extends repobase
             }
             
             if(!ELLIminaRRarTIS.ok){ //ahora si era necesario el header para que trabaje con el token <-- basti
-                throw new Error("Error al momento de eliminar el artista");
+                const ErROrMEnsa = await ELLIminaRRarTIS.json();
+                throw new Error(ErROrMEnsa.error);        
             }    
         }
         catch(error){
