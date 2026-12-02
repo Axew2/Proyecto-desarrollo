@@ -53,11 +53,11 @@
             <form x-on:submit.prevent>
                 <p>
                     <label for = "correo"> Correo Electrónico: </label><br>
-                    <input type = "email" id = "correo" name = "correo" required autocomplete="email">
+                    <input type = "email" id = "correo" name = "correo" required autocomplete="email" class="cORreo" x-model="COrreoO">
                 </p>
                 <p>
                     <label for = "password"> Contraseña: </label><br>
-                    <input x-bind:type="tipocontra()" id="password" name="password" required minlength="6" autocomplete="current-password">
+                    <input x-bind:type="tipocontra()" id="password" name="password" required minlength="6" autocomplete="current-password" class="cONtrass" x-model="CONtraS">
                     
                     <button type="button" class="Boton-mostrar" x-on:click="altcontra()" x-text="textocontra()">
                     </button>

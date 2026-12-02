@@ -2,6 +2,8 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('login', () => ({
         rolinformacion: 'oyente',
         mostrarcontra: false,
+        COrreoO: '',
+        CONtraS: '', //string vacios <-- basti 
 
         cambiarrol(rol)
         {
@@ -35,6 +37,11 @@ document.addEventListener('alpine:init', () => {
             {
                 return 'password';
             }
+        },
+
+        async iniciaSEsion(){
+
         }
+
     }));
 });
