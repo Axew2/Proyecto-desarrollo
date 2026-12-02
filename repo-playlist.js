@@ -130,7 +130,8 @@ class repoplaylistsAPIII extends repobase{
             }
 
             if(!liSTARplayLISt.ok){
-                throw new Error("Debido a un error no fue posible obtener ");
+                const ErROrMEnsa = await liSTARplayLISt.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await liSTARplayLISt.json();
@@ -152,7 +153,8 @@ class repoplaylistsAPIII extends repobase{
             }
 
             if(!CReARplayLISt.ok){
-                throw new Error("A causa de un error no fue posible ejecutar el metodo crearplaylist");
+                const ErROrMEnsa = await CReARplayLISt.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await CReARplayLISt.json();
@@ -174,7 +176,8 @@ class repoplaylistsAPIII extends repobase{
             }
 
             if(!EDItoplayLISt.ok){
-                throw new Error("Mal funcionaminento dentro del metodo a raiz de un error");
+                const ErROrMEnsa = await EDItoplayLISt.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await EDItoplayLISt.json(); 
@@ -196,7 +199,8 @@ class repoplaylistsAPIII extends repobase{
             }
 
             if(!ELiminA.ok){
-                throw new Error("Por algun error en el metodo o en la consulta, no se pudo eliminar la playlist");
+                const ErROrMEnsa = await ELiminA.json();
+                throw new Error(ErROrMEnsa.error);
             }
         }
         catch(error){

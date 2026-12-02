@@ -33,8 +33,13 @@ class repohistorialAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const LIstAhisTORIAL = await fetch("/api/historial", {headers:{"Authorization":"Bearer " + GuArdaToKen}});
 
+            if(LIstAhisTORIAL.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!LIstAhisTORIAL.ok){
-                throw new Error("No fue posible obtener los registros de historial");
+                const ErROrMEnsa = await LIstAhisTORIAL.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await LIstAhisTORIAL.json();
@@ -51,8 +56,13 @@ class repohistorialAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(reproduccion)});
 
+            if(CReaAhisTORIAL.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!CReaAhisTORIAL.ok){
-                throw new Error("No fue posible registrar la reproduccion en el historial");
+                const ErROrMEnsa = await CReaAhisTORIAL.json();
+                throw new Error(ErROrMEnsa.error);
             }
             
             const REsulTAr = await CReaAhisTORIAL.json();

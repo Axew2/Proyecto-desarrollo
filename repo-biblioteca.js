@@ -78,7 +78,8 @@ class repobibliotecaAPIII extends repobase{
             }   
 
             if(!CReaARlisBIBLIO.ok){
-                throw new Error("Erro al momento de consultar a la biblioteca");
+                const ErROrMEnsa = await CReaARlisBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await CReaARlisBIBLIO.json();
@@ -100,7 +101,8 @@ class repobibliotecaAPIII extends repobase{
             }
 
             if(!CreAcanciBILIO.ok){
-                throw new Error("No es posble la creacion de la cancion");
+                const ErROrMEnsa = await CreAcanciBILIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await CreAcanciBILIO.json();
@@ -122,7 +124,8 @@ class repobibliotecaAPIII extends repobase{
             }
 
             if(!EdiTORcanciBIBLIO.ok){
-                throw new Error("No es posible ejecutar la llamada");
+                const ErROrMEnsa = await EdiTORcanciBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await EdiTORcanciBIBLIO.json();
@@ -144,7 +147,8 @@ class repobibliotecaAPIII extends repobase{
             }
 
             if(!ELIminAcanciBIBLIO.ok){
-                throw new Error("No fue posible eliminar la cancion de biblioteca");
+                const ErROrMEnsa = await ELIminAcanciBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
         }
         catch(error){
