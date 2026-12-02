@@ -90,6 +90,10 @@ class repoartistasAPIIltsg extends repobase
             const GuArdaToKen = localStorage.getItem("Token");
             const LisTARtis = await fetch("/api/artistas", {headers: {"Authorization": "Bearer " + GuArdaToKen}});
             
+            if(LisTARtis.status === 401){ // se obtuvo error 401 en la respuesta de HTTP
+                localStorage.removeItem("Token");
+            }
+
             if(!LisTARtis.ok){ //la peticion fallo 
                 throw new Error("Error en la solicitud de los artistas ");
             }
@@ -108,6 +112,10 @@ class repoartistasAPIIltsg extends repobase
             const GuArdaToKen = localStorage.getItem("Token");
             const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json", "Authorization": "Bearer " + GuArdaToKen}, body: JSON.stringify(artista) });
             
+            if(CREaaRart.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!CREaaRart.ok){ //la peticion fallo
                 throw new Error("Error en la solicitud de creacion del artista");
             }
@@ -126,6 +134,10 @@ class repoartistasAPIIltsg extends repobase
             const GuArdaToKen = localStorage.getItem("Token");
             const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json", "Authorization": "Bearer " + GuArdaToKen}, body: JSON.stringify(artista) }); 
             
+            if(EDDitaRarTIS.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EDDitaRarTIS.ok){
                 throw new Error("Error al momento de la edicion del artista");
             }
@@ -143,6 +155,11 @@ class repoartistasAPIIltsg extends repobase
         try{
             const GuArdaToKen = localStorage.getItem("Token");
             const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE", headers: {"Authorization": "Bearer " + GuArdaToKen}}); // el header no era necesario, porque solo quiero elimnar la id mediante la URL <-- basti
+            
+            if(ELLIminaRRarTIS.status === 401){
+                localStorage.removeItem("Token");
+            }
+            
             if(!ELLIminaRRarTIS.ok){ //ahora si era necesario el header para que trabaje con el token <-- basti
                 throw new Error("Error al momento de eliminar el artista");
             }    

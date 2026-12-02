@@ -73,6 +73,10 @@ class repobibliotecaAPIII extends repobase{
             const GuARdaToken = localStorage.getItem("Token");
             const CReaARlisBIBLIO = await fetch("/api/canciones", {headers:{"Authorization":"Bearer " + GuARdaToken}});
 
+            if(CReaARlisBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }   
+
             if(!CReaARlisBIBLIO.ok){
                 throw new Error("Erro al momento de consultar a la biblioteca");
             }
