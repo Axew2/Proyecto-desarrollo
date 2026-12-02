@@ -50,7 +50,7 @@
 
             <!-- Estuve viendo justamente el coso de formularios en profundidad pa hacer este
             -Claudito.      -->
-            <form x-on:submit.prevent>
+            <form x-on:submit.prevent="iniciaSEsion()">
                 <p>
                     <label for = "correo"> Correo Electrónico: </label><br>
                     <input type = "email" id = "correo" name = "correo" required autocomplete="email" class="cORreo" x-model="COrreoO">

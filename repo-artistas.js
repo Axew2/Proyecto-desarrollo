@@ -85,15 +85,15 @@ class repoartistasls extends repobase
 
 class repoartistasAPIIltsg extends repobase
 {
-    async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti
-            
-        try{            
-            const LisTARtis = await fetch("/api/artistas");
+    async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti    
+        try{          
+            const GArdaToKen = localStorage.getItem("Token");
+            const LisTARtis = await fetch("/api/artistas", {headers: {"Authorization": "Bearer " + GArdaToKen}});
             
             if(!LisTARtis.ok){ //la peticion fallo 
                 throw new Error("Error en la solicitud de los artistas ");
             }
-
+            
             const REsulTAr = await LisTARtis.json();
             return REsulTAr;
         }
@@ -101,7 +101,6 @@ class repoartistasAPIIltsg extends repobase
             console.error("Error en la consulta de artistas:", error);
             throw error;
         }
-        
     }
 
     async crear(artista){ // creacion del artista en el JSON <-- basti
