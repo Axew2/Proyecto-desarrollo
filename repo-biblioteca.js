@@ -95,6 +95,10 @@ class repobibliotecaAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)});
 
+            if(CreAcanciBILIO.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!CreAcanciBILIO.ok){
                 throw new Error("No es posble la creacion de la cancion");
             }
@@ -113,6 +117,10 @@ class repobibliotecaAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)}); 
             
+            if(EdiTORcanciBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EdiTORcanciBIBLIO.ok){
                 throw new Error("No es posible ejecutar la llamada");
             }
@@ -131,6 +139,10 @@ class repobibliotecaAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE", headers:{"Authorization":"Bearer " + GuArdaToKen}});
             
+            if(ELIminAcanciBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!ELIminAcanciBIBLIO.ok){
                 throw new Error("No fue posible eliminar la cancion de biblioteca");
             }

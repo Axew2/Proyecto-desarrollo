@@ -125,6 +125,10 @@ class repoplaylistsAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const liSTARplayLISt = await fetch("/api/playlists", {headers:{"Authorization":"Bearer " + GuArdaToKen}});
 
+            if(liSTARplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!liSTARplayLISt.ok){
                 throw new Error("Debido a un error no fue posible obtener ");
             }
@@ -142,6 +146,10 @@ class repoplaylistsAPIII extends repobase{
         try{
             const GuArdaToKen = localStorage.getItem("Token");
             const CReARplayLISt = await fetch("/api/playlists", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cplaylists)});
+
+            if(CReARplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!CReARplayLISt.ok){
                 throw new Error("A causa de un error no fue posible ejecutar el metodo crearplaylist");
@@ -161,6 +169,10 @@ class repoplaylistsAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(actualizarplay)});
             
+            if(EDItoplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EDItoplayLISt.ok){
                 throw new Error("Mal funcionaminento dentro del metodo a raiz de un error");
             }
@@ -179,6 +191,10 @@ class repoplaylistsAPIII extends repobase{
             const GuArdaToKen = localStorage.getItem("Token");
             const ELiminA = await fetch("/api/playlists/" + id, {method: "DELETE", headers:{"Authorization":"Bearer " + GuArdaToKen}});
             
+            if(ELiminA.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!ELiminA.ok){
                 throw new Error("Por algun error en el metodo o en la consulta, no se pudo eliminar la playlist");
             }
