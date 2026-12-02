@@ -66,3 +66,71 @@ class repobibliotecals extends repobase
         throw new Error("Cancion no encontrada/disponible.")
     }
 }
+
+class repobibliotecaAPIII extends repobase{
+    async listar(){
+        try{
+            const CReaARlisBIBLIO = await fetch("/api/canciones");
+
+            if(!CReaARlisBIBLIO.ok){
+                throw new Error("Erro al momento de consultar a la biblioteca");
+            }
+
+            const REsulTAr = await CReaARlisBIBLIO.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.error("No se pudp obtener la lista en biblioteca debido a error:", error);
+            throw error;
+        }
+    }
+
+    async crear(cancion){
+        try{
+            const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)});
+
+            if(!CreAcanciBILIO.ok){
+                throw new Error("No es posble la creacion de la cancion");
+            }
+
+            const REsulTAr = await CreAcanciBILIO.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.error("Ocurrio un evento inesperado a causa de un error");
+            throw error;
+        }
+    }
+
+    async editar(cancion){
+        try{
+            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)}); 
+            
+            if(!EdiTORcanciBIBLIO.ok){
+                throw new Error("No es posible ejecutar la llamada");
+            }
+
+            const REsulTAr = await EdiTORcanciBIBLIO.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.log("Aparecio un error que impidio la consulta o accion solicitada", error);
+            throw error;
+        }
+    }
+
+    async eliminar(id){
+        try{
+            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE"});
+            
+            if(!ELIminAcanciBIBLIO.ok){
+                throw new Error("No fue posible eliminar la cancion de biblioteca");
+            }
+        }
+        catch(error){
+            console.log("Error al momento de intentar eliminar la cancion");
+            throw error;
+        }
+    }
+
+}

@@ -118,3 +118,70 @@ class repoplaylistsls extends repobase
         return eplaylist;
     }
 }
+
+class repoplaylistsAPIII extends repobase{
+    async listar(){
+        try{
+            const liSTARplayLISt = await fetch("/api/playlists");
+
+            if(!liSTARplayLISt.ok){
+                throw new Error("Debido a un error no fue posible obtener ");
+            }
+
+            const REsulTAr = await liSTARplayLISt.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.log("No se logro recibir la playlist");
+            throw error;
+        }
+    }
+
+    async crear(cplaylists){
+        try{
+            const CReARplayLISt = await fetch("/api/playlists", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cplaylists)});
+
+            if(!CReARplayLISt.ok){
+                throw new Error("A causa de un error no fue posible ejecutar el metodo crearplaylist");
+            }
+
+            const REsulTAr = await CReARplayLISt.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.log("Ocurrio un error, no se puede continuar con la peticion");
+            throw error;
+        }
+    }
+
+    async editar(actualizarplay){
+        try{
+            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(actualizarplay)});
+            
+            if(!EDItoplayLISt.ok){
+                throw new Error("Mal funcionaminento dentro del metodo a raiz de un error");
+            }
+
+            const REsulTAr = await EDItoplayLISt.json(); 
+            return REsulTAr;
+        }
+        catch(error){
+            console.log("Por el resultado de un error, no es factible utilizar el metodo");
+            throw error;
+        }
+    }
+
+    async eliminar(id){
+        try{
+            const ELiminA = await fetch("/api/playlists/" + id, {method: "DELETE"});
+            
+            if(!ELiminA.ok){
+                throw new Error("Por algun error en el metodo o en la consulta, no se pudo eliminar la playlist");
+            }
+        }
+        catch(error){
+            console.log("Ocurrio un problema y no es probable realizar la peticion");
+            throw error;
+        }
+    }
+}
