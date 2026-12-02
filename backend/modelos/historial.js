@@ -16,6 +16,17 @@ const historialSchema = new mongoose.Schema({
 
 });
 
+// Mismo cambio realizado que en playlist, mostrar id como texto y ocultar los campos de "_id" y "_v" en el JSON.
+
+historialSchema.set("toJSON", { transform: (doc, ret) => {
+        ret.id = ret._id.toString();
+        delete ret._id;
+        delete ret.__v;
+        return ret;
+    }
+});
+
+
 const Historial = mongoose.model("Historial", historialSchema);
 
 module.exports = Historial;
