@@ -17,7 +17,10 @@ class repoplaylists
 
         return playlist;
     }
-
+    async buscar(id){
+        const buscar = await Playlist.findById(id)
+        return buscar;
+    }
     async crear(titulo, canciones, usuarioId)
     {
         const playlist = await Playlist.create({ titulo: titulo, canciones: canciones, usuarioId: usuarioId });

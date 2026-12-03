@@ -88,7 +88,7 @@ class repoartistasAPIIltsg extends repobase
     async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti
             
         try{            
-            const LisTARtis = await fetch("https://jsonplaceholder.typicode.com/users");
+            const LisTARtis = await fetch("/api/artistas");
             
             if(!LisTARtis.ok){ //la peticion fallo 
                 throw new Error("Error en la solicitud de los artistas ");
@@ -102,5 +102,52 @@ class repoartistasAPIIltsg extends repobase
             throw error;
         }
         
+    }
+
+    async crear(artista){ // creacion del artista en el JSON <-- basti
+        try{
+            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) });
+            
+            if(!CREaaRart.ok){ //la peticion fallo
+                throw new Error("Error en la solicitud de creacion del artista");
+            }
+
+            const REsulTAr = await CREaaRart.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.error("Error en la creacion del artista:", error);
+            throw error;
+        }
+    }
+
+    async editar(artista){ // edicion del artista en el JSON <-- basti-
+        try{
+            const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
+            
+            if(!EDDitaRarTIS.ok){
+                throw new Error("Error al momento de la edicion del artista");
+            }
+
+            const REsulTAr = await EDDitaRarTIS.json();
+            return REsulTAr;
+        }
+        catch(error){
+            console.error("Ocurrio un error al momento de editar el artista");
+            throw error;
+        }
+    }
+
+    async eliminar(id){
+        try{
+            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE"}); // el header no era necesario, porque solo quiero elimnar la id mediante la URL <-- basti
+            if(!ELLIminaRRarTIS.ok){
+                throw new Error("Error al momento de eliminar el artista");
+            }    
+        }
+        catch(error){
+            console.log("EL artista no se pudo eliminar a causa de un error en la peticion");
+            throw error;
+        }
     }
 }
