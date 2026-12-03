@@ -122,10 +122,16 @@ class repoplaylistsls extends repobase
 class repoplaylistsAPIII extends repobase{
     async listar(){
         try{
-            const liSTARplayLISt = await fetch("/api/playlists");
+            const GuArdaToKen = localStorage.getItem("Token");
+            const liSTARplayLISt = await fetch("/api/playlists", {headers:{"Authorization":"Bearer " + GuArdaToKen}});
+
+            if(liSTARplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!liSTARplayLISt.ok){
-                throw new Error("Debido a un error no fue posible obtener ");
+                const ErROrMEnsa = await liSTARplayLISt.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await liSTARplayLISt.json();
@@ -139,10 +145,16 @@ class repoplaylistsAPIII extends repobase{
 
     async crear(cplaylists){
         try{
-            const CReARplayLISt = await fetch("/api/playlists", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cplaylists)});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CReARplayLISt = await fetch("/api/playlists", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cplaylists)});
+
+            if(CReARplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!CReARplayLISt.ok){
-                throw new Error("A causa de un error no fue posible ejecutar el metodo crearplaylist");
+                const ErROrMEnsa = await CReARplayLISt.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await CReARplayLISt.json();
@@ -156,10 +168,19 @@ class repoplaylistsAPIII extends repobase{
 
     async editar(actualizarplay){
         try{
-            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(actualizarplay)});
+            const GuArdaToKen = localStorage.getItem("Token");
+
+            const PLayLIStDAtoS = {titulo: actualizarplay.titulo, canciones: actualizarplay.canciones};
+
+            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(PLayLIStDAtoS)});
             
+            if(EDItoplayLISt.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EDItoplayLISt.ok){
-                throw new Error("Mal funcionaminento dentro del metodo a raiz de un error");
+                const ErROrMEnsa = await EDItoplayLISt.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await EDItoplayLISt.json(); 
@@ -173,10 +194,16 @@ class repoplaylistsAPIII extends repobase{
 
     async eliminar(id){
         try{
-            const ELiminA = await fetch("/api/playlists/" + id, {method: "DELETE"});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const ELiminA = await fetch("/api/playlists/" + id, {method: "DELETE", headers:{"Authorization":"Bearer " + GuArdaToKen}});
             
+            if(ELiminA.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!ELiminA.ok){
-                throw new Error("Por algun error en el metodo o en la consulta, no se pudo eliminar la playlist");
+                const ErROrMEnsa = await ELiminA.json();
+                throw new Error(ErROrMEnsa.error);
             }
         }
         catch(error){

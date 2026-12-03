@@ -70,13 +70,25 @@ class repobibliotecals extends repobase
 class repobibliotecaAPIII extends repobase{
     async listar(){
         try{
-            const CReaARlisBIBLIO = await fetch("/api/canciones");
+            const GuARdaToken = localStorage.getItem("Token");
+            const CReaARlisBIBLIO = await fetch("/api/canciones", {headers:{"Authorization":"Bearer " + GuARdaToken}});
+
+            if(CReaARlisBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }   
 
             if(!CReaARlisBIBLIO.ok){
-                throw new Error("Erro al momento de consultar a la biblioteca");
+                const ErROrMEnsa = await CReaARlisBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await CReaARlisBIBLIO.json();
+
+            for(let i = 0; i < REsulTAr.length; i++){ //recorre la lista de canciones que recibe front desde back, y adapta identificadores
+                REsulTAr[i].id = REsulTAr[i]._id;
+                delete REsulTAr[i]._id;
+            }
+
             return REsulTAr;
         }
         catch(error){
@@ -87,13 +99,23 @@ class repobibliotecaAPIII extends repobase{
 
     async crear(cancion){
         try{
-            const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CreAcanciBILIO = await fetch("/api/canciones", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)});
+
+            if(CreAcanciBILIO.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!CreAcanciBILIO.ok){
-                throw new Error("No es posble la creacion de la cancion");
+                const ErROrMEnsa = await CreAcanciBILIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await CreAcanciBILIO.json();
+
+            REsulTAr.id = REsulTAr._id;
+            delete REsulTAr._id;
+
             return REsulTAr;
         }
         catch(error){
@@ -104,13 +126,23 @@ class repobibliotecaAPIII extends repobase{
 
     async editar(cancion){
         try{
-            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cancion)}); 
+            const GuArdaToKen = localStorage.getItem("Token");
+            const EdiTORcanciBIBLIO = await fetch("/api/canciones/" + cancion.id, {method: "PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(cancion)}); 
             
+            if(EdiTORcanciBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EdiTORcanciBIBLIO.ok){
-                throw new Error("No es posible ejecutar la llamada");
+                const ErROrMEnsa = await EdiTORcanciBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await EdiTORcanciBIBLIO.json();
+
+            REsulTAr.id = REsulTAr._id;
+            delete REsulTAr._id;  
+
             return REsulTAr;
         }
         catch(error){
@@ -121,10 +153,16 @@ class repobibliotecaAPIII extends repobase{
 
     async eliminar(id){
         try{
-            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE"});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const ELIminAcanciBIBLIO = await fetch("/api/canciones/" + id, {method: "DELETE", headers:{"Authorization":"Bearer " + GuArdaToKen}});
             
+            if(ELIminAcanciBIBLIO.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!ELIminAcanciBIBLIO.ok){
-                throw new Error("No fue posible eliminar la cancion de biblioteca");
+                const ErROrMEnsa = await ELIminAcanciBIBLIO.json();
+                throw new Error(ErROrMEnsa.error);        
             }
         }
         catch(error){

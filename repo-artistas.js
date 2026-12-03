@@ -85,15 +85,20 @@ class repoartistasls extends repobase
 
 class repoartistasAPIIltsg extends repobase
 {
-    async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti
+    async listar(){ // cree esto para que se pueda ver la lista de artistas del JSON y traerlos como un arreglo de ibjetos pal JS <-- basti    
+        try{          
+            const GuArdaToKen = localStorage.getItem("Token");
+            const LisTARtis = await fetch("/api/artistas", {headers: {"Authorization": "Bearer " + GuArdaToKen}});
             
-        try{            
-            const LisTARtis = await fetch("/api/artistas");
-            
-            if(!LisTARtis.ok){ //la peticion fallo 
-                throw new Error("Error en la solicitud de los artistas ");
+            if(LisTARtis.status === 401){ // se obtuvo error 401 en la respuesta de HTTP
+                localStorage.removeItem("Token");
             }
 
+            if(!LisTARtis.ok){ //la peticion fallo 
+                const ErROrMEnsa = await LisTARtis.json(); //ahora envia un mensaje tipo token expirado en lugar del generico que cree antes, es recibido del backend<--basti 
+                throw new Error(ErROrMEnsa.error);
+            }
+            
             const REsulTAr = await LisTARtis.json();
             return REsulTAr;
         }
@@ -101,15 +106,20 @@ class repoartistasAPIIltsg extends repobase
             console.error("Error en la consulta de artistas:", error);
             throw error;
         }
-        
     }
 
     async crear(artista){ // creacion del artista en el JSON <-- basti
         try{
-            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) });
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CREaaRart = await fetch("/api/artistas", {method: "POST", headers: {"Content-type": "application/json", "Authorization": "Bearer " + GuArdaToKen}, body: JSON.stringify(artista) });
             
+            if(CREaaRart.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!CREaaRart.ok){ //la peticion fallo
-                throw new Error("Error en la solicitud de creacion del artista");
+                const ErROrMEnsa = await CREaaRart.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await CREaaRart.json();
@@ -123,10 +133,16 @@ class repoartistasAPIIltsg extends repobase
 
     async editar(artista){ // edicion del artista en el JSON <-- basti-
         try{
-            const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json"}, body: JSON.stringify(artista) }); 
+            const GuArdaToKen = localStorage.getItem("Token");
+            const EDDitaRarTIS = await fetch("/api/artistas/" + artista.id, {method: "PUT", headers: {"Content-type": "application/json", "Authorization": "Bearer " + GuArdaToKen}, body: JSON.stringify(artista) }); 
             
+            if(EDDitaRarTIS.status === 401){
+                localStorage.removeItem("Token");
+            }
+
             if(!EDDitaRarTIS.ok){
-                throw new Error("Error al momento de la edicion del artista");
+                const ErROrMEnsa = await EDDitaRarTIS.json();
+                throw new Error(ErROrMEnsa.error);        
             }
 
             const REsulTAr = await EDDitaRarTIS.json();
@@ -140,9 +156,16 @@ class repoartistasAPIIltsg extends repobase
 
     async eliminar(id){
         try{
-            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE"}); // el header no era necesario, porque solo quiero elimnar la id mediante la URL <-- basti
-            if(!ELLIminaRRarTIS.ok){
-                throw new Error("Error al momento de eliminar el artista");
+            const GuArdaToKen = localStorage.getItem("Token");
+            const ELLIminaRRarTIS = await fetch("/api/artistas/" + id, {method: "DELETE", headers: {"Authorization": "Bearer " + GuArdaToKen}}); // el header no era necesario, porque solo quiero elimnar la id mediante la URL <-- basti
+            
+            if(ELLIminaRRarTIS.status === 401){
+                localStorage.removeItem("Token");
+            }
+            
+            if(!ELLIminaRRarTIS.ok){ //ahora si era necesario el header para que trabaje con el token <-- basti
+                const ErROrMEnsa = await ELLIminaRRarTIS.json();
+                throw new Error(ErROrMEnsa.error);        
             }    
         }
         catch(error){

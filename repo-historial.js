@@ -30,10 +30,16 @@ class repohistorialls extends repobase
 class repohistorialAPIII extends repobase{
     async listar(){
         try{
-            const LIstAhisTORIAL = await fetch("/api/historial");
+            const GuArdaToKen = localStorage.getItem("Token");
+            const LIstAhisTORIAL = await fetch("/api/historial", {headers:{"Authorization":"Bearer " + GuArdaToKen}});
+
+            if(LIstAhisTORIAL.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!LIstAhisTORIAL.ok){
-                throw new Error("No fue posible obtener los registros de historial");
+                const ErROrMEnsa = await LIstAhisTORIAL.json();
+                throw new Error(ErROrMEnsa.error);
             }
 
             const REsulTAr = await LIstAhisTORIAL.json();
@@ -47,10 +53,16 @@ class repohistorialAPIII extends repobase{
 
     async crear(reproduccion){
         try{
-            const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(reproduccion)});
+            const GuArdaToKen = localStorage.getItem("Token");
+            const CReaAhisTORIAL = await fetch("/api/historial", {method: "POST", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(reproduccion)});
+
+            if(CReaAhisTORIAL.status === 401){
+                localStorage.removeItem("Token");
+            }
 
             if(!CReaAhisTORIAL.ok){
-                throw new Error("No fue posible registrar la reproduccion en el historial");
+                const ErROrMEnsa = await CReaAhisTORIAL.json();
+                throw new Error(ErROrMEnsa.error);
             }
             
             const REsulTAr = await CReaAhisTORIAL.json();

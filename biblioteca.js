@@ -97,7 +97,7 @@ function registrarctrlbiblioteca(servibiblioteca)
 
                 try
                 {
-                    await servibiblioteca.elbiblioteca(id);
+                    await servibiblioteca.elbiblioteca(id); //no guarda ningun resultado, solo espera la eliminacion y ya <-- basti
                     if(this.favoritas.includes(id))
                     {
                         this.clista(this.favoritas, id);

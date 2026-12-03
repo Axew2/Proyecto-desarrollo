@@ -2,7 +2,7 @@ function REGistrarLAcancion(servibiblioteca)
 {
     document.addEventListener('alpine:init', () => {
         Alpine.data('GestionnaCAncion', () => ({ seleccionadas: [], titulo: '', artista: '', duracion: '', album: '', portada: '',cargando: false, error: '', 
-            conectado: navigator.onLine, mensaje: '',
+            conectado: navigator.onLine, mensaje: '', audio: '',
         
         
                 async AGRegoCAncion()
@@ -18,7 +18,8 @@ function REGistrarLAcancion(servibiblioteca)
                             album: this.album,
                             duracion: this.duracion,
                             artista: this.artista,
-                            portada: this.portada
+                            portada: this.portada,
+                            cancion: this.audio,
                         };
 
                         await servibiblioteca.cbiblioteca(cancion);

@@ -8,7 +8,7 @@ function observibiblioteca()
 {
     if(servicios.biblioteca === null)
     {
-        const repobiblioteca = new repobibliotecals("rmusic-biblioteca");
+        const repobiblioteca = new repobibliotecaAPIII();
         servicios.biblioteca = new sbiblioteca(repobiblioteca);
     }
 
@@ -19,7 +19,7 @@ function observiartistas()
 {
     if(servicios.artistas === null)
     {
-        const repoartistas = new repoartistasls("rmusic-artistas", diartistas);
+        const repoartistas = new repoartistasAPIIltsg();
         servicios.artistas = new sartistas(repoartistas);
     }
 
@@ -30,7 +30,7 @@ function observiplaylists()
 {
     if(servicios.playlists === null)
     {
-        const repoplaylists = new repoplaylistsls("rmusic-playlists", diplaylists);
+        const repoplaylists = new repoplaylistsAPIII();
         servicios.playlists = new splaylists(repoplaylists);
     }
 
@@ -80,7 +80,7 @@ if(document.querySelector(".Barra-busqueda"))
 
 if(document.body.classList.contains("historial"))
 {
-    const repohistorial = new repohistorialls("rmusic-historial");
+    const repohistorial = new repohistorialAPIII();
     const servihistorial = new shistorial(repohistorial);
 
     reGIstractELhiSTo(servihistorial);
@@ -92,7 +92,7 @@ if(document.body.classList.contains("inicio"))
 
     const servibiblioteca = observibiblioteca();
 
-    const repohistorial = new repohistorialls("rmusic-historial");
+    const repohistorial = new repohistorialAPIII();
     const servihistorial = new shistorial(repohistorial);
 
     rinicio(serviartistas, servibiblioteca, servihistorial);
@@ -100,7 +100,7 @@ if(document.body.classList.contains("inicio"))
 
 if(document.body.classList.contains("estadisticas"))
 {
-    const repohistorial = new repohistorialls("rmusic-historial");
+    const repohistorial = new repohistorialAPIII();
     const servihistorial = new shistorial(repohistorial);
 
     restadisticas(servihistorial);
