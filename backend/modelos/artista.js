@@ -33,6 +33,8 @@ const artistaSchema = new mongoose.Schema({
         type: Boolean, default: true }
 });
 
+artistaSchema.set("toJSON", { transform: (doc, ret) => { delete ret._id; delete ret.__v; return ret; }});
+
 const Artista = mongoose.model("Artista", artistaSchema);
 // lo convertimos en modelo, lo ke significa que dsp el repo lo puede usar para trabajar con mongodb.
 

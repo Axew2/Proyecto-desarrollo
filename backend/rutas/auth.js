@@ -23,7 +23,7 @@ function crauth(sauth)
     router.post("/login", async (req, res, next) => {
         try
         {
-            const { correo, password } = req.body;
+            const { correo, password } = req.body || {};
             const resultado = await sauth.isesion( correo, password ) || {};
             return res.status(200).json(resultado);
         } 

@@ -1,5 +1,6 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const ErrorApp = require("../errores/ErrorApp");
 
 // Clase bastante intuitiva de leer, basicamente registra usuarios, se asegura de que todos sean datos válidos, con bcrypt se protegen las contraseñas
 // si hay un correo duplicado responde con e409, en login se comprubean las credenciales, jwt genera tokens que duran 1 hora antes de expirar,
@@ -14,29 +15,23 @@ class sauth
 
     async registrar(nombre, correo, password)
     {
-        if ( typeof nombre !== "string" || typeof correo !== "string" || typeof password !== "string" || !nombre.trim() || !correo.trim() || password.length === 0 )
+        if ( typeof nombre !== "string" || typeof correo !== "string" || typeof password !== "string" || !nombre.trim() || !correo.trim() || password.trim().length < 6 )
         {
-            const error = new Error("Todos los campos son obligatorios y deben tener un formato válido.");
-            error.status = 400;
-            throw error;
+            throw new ErrorApp("Todos los campos son obligatorios y deben tener un formato válido.", 400);
         }
         const climpio = correo.trim().toLowerCase();
         const cvalido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(climpio);
 
         if (!cvalido)
         {
-            const error = new Error("El correo no es válido.");
-            error.status = 400;
-            throw error;
+            throw new ErrorApp("El correo no es válido.", 400);
         }
 
         const existente = await this.repousuarios.bporcorreo(climpio);
 
         if (existente)
         {
-            const error = new Error("El correo ya está registrado.");
-            error.status = 409;
-            throw error;
+            throw new ErrorApp("El correo ya está registrado.", 409);
         }
         const passwordHash = await bcrypt.hash(password, 10);
 
@@ -49,9 +44,7 @@ class sauth
         {
             if (error.code === 11000)
             {
-                const duplicado = new Error("El correo ya está registrado.");
-                duplicado.status = 409;
-                throw duplicado;
+                throw new ErrorApp("El correo ya está registrado.", 409);
             }
             throw error;
         }
@@ -60,9 +53,7 @@ class sauth
     {
         if ( typeof correo !== "string" || typeof password !== "string" || !correo.trim() || password.length === 0 )
         {
-            const error = new Error("Correo y contraseña son obligatorios.");
-            error.status = 400;
-            throw error;
+            throw new ErrorApp("Correo y contraseña son obligatorios.", 400);
         }
 
         const climpio = correo.trim().toLowerCase();
@@ -70,18 +61,14 @@ class sauth
 
         if (!usuario)
         {
-            const error = new Error("Correo o contraseña incorrectos.");
-            error.status = 401;
-            throw error;
+            throw new ErrorApp("Correo o contraseña incorrectos.", 401);
         }
 
         const pcorrecta = await bcrypt.compare( password, usuario.passwordHash );
 
         if (!pcorrecta)
         {
-            const error = new Error("Correo o contraseña incorrectos.");
-            error.status = 401;
-            throw error;
+            throw new ErrorApp("Correo o contraseña incorrectos.", 401);
         }
 
         if (!process.env.JWT_SECRET)

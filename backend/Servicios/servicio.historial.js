@@ -14,21 +14,15 @@ class shistorial
         if ( typeof cancionId !== "string" || typeof titulo !== "string" || typeof artista !== "string" || !cancionId.trim() || !titulo.trim() || !artista.trim()
         )
         {
-            const error = new Error("Los datos de la reproducción son obligatorios.");
-            error.status = 400;
-            throw error;
+            throw new ErrorApp("Los datos de la reproducción son obligatorios.", 400);
         }
         if (album !== undefined && album !== null && typeof album !== "string")
         {
-            const error = new Error("El álbum debe ser un texto válido.");
-            error.status = 400;
-            throw error;
+            throw new ErrorApp("El álbum debe ser un texto válido.", 400);
         }
         if (!usuarioId)
         {
-            const error = new Error("Usuario no autenticado.");
-            error.status = 401;
-            throw error;
+            throw new ErrorApp("Usuario no autenticado.", 401);
         }
         const reproduccion = await this.repohistorial.registrar( cancionId.trim(), titulo.trim(), artista.trim(), album, usuarioId );
         return reproduccion;
@@ -37,9 +31,7 @@ class shistorial
     {
         if (!usuarioId)
         {
-            const error = new Error("Usuario no autenticado.");
-            error.status = 401;
-            throw error;
+            throw new ErrorApp("Usuario no autenticado.", 401);
         }
         const historial = await this.repohistorial.lpusuario(usuarioId);
         return historial;

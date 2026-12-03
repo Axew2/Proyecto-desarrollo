@@ -12,6 +12,10 @@ async function iniciar()
 {
     try
     {
+        if (!process.env.JWT_SECRET)
+        {
+            throw new Error("Falta la variable JWT_SECRET.");
+        }
         await conemongo();
         app.listen(puerto, () => { console.log("Servidor iniciado en el puerto " + puerto); });
     }
