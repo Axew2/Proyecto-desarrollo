@@ -50,7 +50,7 @@
 
             <!-- Estuve viendo justamente el coso de formularios en profundidad pa hacer este
             -Claudito.      -->
-            <form x-on:submit.prevent="iniciaSEsion()">
+            <form x-on:submit.prevent="iniciaSEsion() " x-show="!SEESioNacTIVada">
                 <p>
                     <label for = "correo"> Correo Electrónico: </label><br>
                     <input type = "email" id = "correo" name = "correo" required autocomplete="email" class="cORreo" x-model="COrreoO">
@@ -64,6 +64,8 @@
                 </p>
                 <button type = "submit"> Iniciar Sesión </button>
             </form>
+
+            <button type="button" x-on:click="cIeERRaSesIon()" x-show="SEESioNacTIVada"> Cerrar sesión</button>
 
             <h3>Roles existentes:</h3>
 
