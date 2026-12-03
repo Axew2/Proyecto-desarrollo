@@ -169,7 +169,10 @@ class repoplaylistsAPIII extends repobase{
     async editar(actualizarplay){
         try{
             const GuArdaToKen = localStorage.getItem("Token");
-            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(actualizarplay)});
+
+            const PLayLIStDAtoS = {titulo: actualizarplay.titulo, canciones: actualizarplay.canciones};
+
+            const EDItoplayLISt = await fetch("/api/playlists/" + actualizarplay.id, {method:"PUT", headers: {"Content-Type": "application/json", "Authorization":"Bearer " + GuArdaToKen}, body: JSON.stringify(PLayLIStDAtoS)});
             
             if(EDItoplayLISt.status === 401){
                 localStorage.removeItem("Token");
