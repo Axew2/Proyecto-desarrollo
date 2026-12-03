@@ -83,6 +83,12 @@ class repobibliotecaAPIII extends repobase{
             }
 
             const REsulTAr = await CReaARlisBIBLIO.json();
+
+            for(let i = 0; i < REsulTAr.length; i++){ //recorre la lista de canciones que recibe front desde back, y adapta identificadores
+                REsulTAr[i].id = REsulTAr[i]._id;
+                delete REsulTAr[i]._id;
+            }
+
             return REsulTAr;
         }
         catch(error){
@@ -106,6 +112,10 @@ class repobibliotecaAPIII extends repobase{
             }
 
             const REsulTAr = await CreAcanciBILIO.json();
+
+            REsulTAr.id = REsulTAr._id;
+            delete REsulTAr._id;
+
             return REsulTAr;
         }
         catch(error){
@@ -129,6 +139,10 @@ class repobibliotecaAPIII extends repobase{
             }
 
             const REsulTAr = await EdiTORcanciBIBLIO.json();
+
+            REsulTAr.id = REsulTAr._id;
+            delete REsulTAr._id;  
+
             return REsulTAr;
         }
         catch(error){
