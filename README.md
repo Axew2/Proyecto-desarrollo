@@ -1,143 +1,170 @@
-# Regi Music
+## Entrega 3: Backend y API REST
 
-Regi Music es una aplicación web orientada a la exploración de música y artistasm, similar a como funciona spotify.
+## Integrantes:
 
-El sitio permite navegar entre distintos artistas, consultar datos sobre ellos, pbservar la biblioteca de canciones e ingresar mediante una vista de inicio de sesión..
+Bastian Cisternas
+Diago Zavalaga
+Claudio Salinas
 
-El proyecto fue actualizado para cumplir con lo solicitado de la entrega 1 y la nueva entrega 2 correspondiente al back end.
+# Introducción
 
-## Integrantes
+El backend de Regi Music está desarrollado con Node.js y Express. Utiliza MongoDB Atlas y Mongoose para guardar los datos, bcrypt para proteger las contraseñas y JWT para la autenticación.
 
-- Claudio Salinas
-- Diago Zavalaga
-- Bastian Cisternas
+### Instalación y ejecución
 
-## El video ya está disponible en el github y canvas, con el nombre de: Proyecto DWEB grupo 4.mp4 en la carpea de Artistas-Imagenes.
+Requisitos: Node.js, npm y acceso a MongoDB Atlas.
 
-## Tecnologías utilizadas
+Desde la carpeta principal del proyecto:
 
-- HTML5
-- CSS
-- JavaScript
-- Git y GitHub
-- nginx
-- AWS EC2
-- Alpine.js
-- localStorage
-- SW y PWA
+1. Entrar al backend: cd backend.
+2. Instalar las dependencias: npm ci.  (O en su defecto se puede utilizar npm install, pero npm ci propone una instalación mas limpia).
+3. Crear el archivo de backend/.env usando como referencia .env.example.
+4. Configurar las variables de entorno.
+5. Iniciar el servidor con npm start.
 
-## Servidor
+El backend se ejecuta en el puerto 3000. En local, la API queda disponible en http://localhost:3000/api.
 
-IP pública: 52.91.52.255 
+### Variables de entorno
 
-http://52.91.52.255 
+| Variable | Descripción |
+| --- | --- |
+| MONGODB_URI | Conexión a MongoDB Atlas. |
+| JWT_SECRET | Clave para firmar y verificar los tokens. |
+| PORT | Puerto del servidor. Por defecto, 3000. |
 
-La aplicación está desplegada en una instancia EC2 y es servida mediante nginx.
+### Estructura del backend
 
-## Vistas y rutas
+- server.js: carga la configuración, conecta con MongoDB e inicia el servidor.
+- app.js: configura Express y las rutas.
+- rutas/: define los endpoints.
+- Servicios/: contiene las validaciones y reglas del sistema.
+- repositorios/: realiza las operaciones con MongoDB.
+- modelos/: define los esquemas de Mongoose.
+- middlewares/: incluye la verificación del token.
+- errores/: contiene la clase de errores de la aplicación.
 
-### Inicio
+### Diagrama de arquitectura
 
-Ruta:
+```
+   Usuario - Navegador (HTTPS: P443)
+                  ↑↓
+[               AWS EC2                      ]
+[  (             Ngnx             )          ]
+[     ↑↓                   ↑↓                ]
+[  (Frontend)            (Solic. /api)       ]
+[ (HTML, CSS,          (Node.js y Express)   ]
+[ JS, Alpine.JS)             ↑↓              ]
+[                       (   Rutas   )        ]
+[                            ↑↓              ]
+[                       ( Middleware,        ]
+[                            JWT     )       ]
+[                            ↑↓              ]
+[                       ( Servicios  )       ]
+[                            ↑↓              ]
+[                       (   Repos.   )       ]
+[                            ↑↓              ]
+[                     (Modelos, Mongoose)    ]
+                  ↑↓
+              MongoDB Atlas
+            ( Base de Datos )
+```
+### Autenticación
 
-`/index.html`
+El registro guarda la contraseña como hash mediante bcrypt. Al iniciar sesión, se comprueban el correo y la contraseña y se entrega un token JWT. El token dura una hora.
+Las rutas protegidas requieren el encabezado: Authorization: Bearer TOKEN_JWT
+El usuario se identifica a partir del token. Las playlists y el historial se consultan según el usuario autenticado.
 
-Página principal de Regi Music. Presenta el sitio y permite acceder a las demás secciones.
+### Endpoints
 
-### Artistas
+En las tablas, las rutas marcadas con JWT requieren iniciar sesión y enviar el token.
 
-Ruta:
+#### Autenticación
 
-`/artistas.html`
+| Método | Ruta | Datos principales | JWT |
+| --- | --- | --- | --- |
+| POST | /api/auth/registro | nombre, correo, password | No |
+| POST | /api/auth/login | correo, password | No |
 
-Muestra los artistas disponibles en Regi Music y permite un vistazo a información adicional de cada artista.
+El registro responde con 201 si se crea el usuario. El inicio de sesión responde con el token y los datos públicos del usuario.
 
-### Mi Biblioteca
+#### Playlists
 
-Ruta:
+| Método | Ruta | Datos principales | JWT |
+| --- | --- | --- | --- |
+| GET | /api/playlists | — | Sí |
+| GET | /api/playlists/:id | — | Sí |
+| POST | /api/playlists | titulo, canciones | Sí |
+| PUT | /api/playlists/:id | titulo, canciones | Sí |
+| PATCH | /api/playlists/:id | titulo o canciones | Sí |
+| DELETE | /api/playlists/:id | — | Sí |
 
-`/biblioteca.html`
+Las playlists pertenecen al usuario que las creó. no se pueden modificar ni eliminar playlists de otro usuario.
 
-Muestra una playlist con canciones, artistas, álbumes, duración y si fue escuchada antes.
+#### Historial
 
-### Iniciar Sesión
+| Método | Ruta | Datos principales | JWT |
+| --- | --- | --- | --- |
+| GET | /api/historial | — | Sí |
+| GET | /api/historial/:id | — | Sí |
+| POST | /api/historial | cancionId, titulo, artista, album (opcional) | Sí |
 
-Ruta:
+El historial se guarda en MongoDB y cada usuario consulta sus propias reproducciones.
 
-`/login.html`
+#### Artistas y canciones
 
-Formulario de inicio de sesión a traves de un correo electrónico y contraseña. Tiene un apartado el cual muestra la información de los tres
-tipos de permiso que hay y que significa cada uno, usaurio, artista y admin., de momento no está implementado ese sistema aún.
+| Método | Ruta | Datos principales | JWT |
+| --- | --- | --- | --- |
+| GET | /api/artistas | — | Sí |
+| GET | /api/artistas/:id | — | Sí |
+| POST | /api/artistas | datos del artista | Sí |
+| PUT | /api/artistas/:id | datos del artista | Sí |
+| PATCH | /api/artistas/:id | campos a modificar | Sí |
+| DELETE | /api/artistas/:id | — | Sí |
+| GET | /api/canciones | — | Sí |
+| GET | /api/canciones/:id | — | Sí |
+| POST | /api/canciones | datos de la canción | Sí |
+| PUT | /api/canciones/:id | datos de la canción | Sí |
+| PATCH | /api/canciones/:id | campos a modificar | Sí |
+| DELETE | /api/canciones/:id | — | Sí |
 
-### Dashboard
+### Respuestas de error
 
-Ruta: 
+Los errores se devuelven en formato JSON, por ejemplo:
 
-`/dashboard.html`
+JSON: {"error":"Descripción del error"}
 
-Pagina de administradores, contiene las vistas del servidor, sus datos para el monitoreo, (cantidad de usuarios registrados, actividad del server,
-usuarios conectados, cantidad de canciones registradas). De momento eso es solo conceptual, no está conectado aún al servidor para registrar esos
-datos, de nuevo, gracias a alpine se puede ocultar y/o mostrar la tabla. Está destinado a los usuarios con permiso de "administrador" pero de momento
-es solo conceptual, cualquiera puede acceder a el aún.
+Códigos utilizados para representar errores y qué significan: 400 (datos inválidos), 401 (falta un token o no es válido), 403 (sin permiso), 404 (recurso no encontrado), 409 (dato duplicado) y 500 (error interno).
 
-### Playlists
+### Despliegue
 
-Ruta: 
+La aplicación está desplegada en AWS EC2 con Ubuntu.
 
-`/playlists.html`
+- URL: https://3.225.250.211/
+- IP elástica: 3.225.250.211
+- nginx sirve el frontend y envía las solicitudes /api/ al backend.
+- Express se ejecuta en el puerto 3000.
+- MongoDB Atlas almacena los datos.
+- HTTPS está configurado con Certbot y Let's Encrypt.
+- El backend se ejecuta mediante el servicio systemd regi-music.
 
-Permite ver, crear, editar y eliminar playlists. Las listas se conservan gracias al localStorage.
+La instancia pertenece a un laboratorio educativo de AWS. Si el laboratorio se detiene, puede ser necesario iniciarlo nuevamente para acceder a la aplicación.
 
-### Historial
+### Pruebas realizadas
 
-Ruta: 
+El 3 de diciembre de 2026 se actualizó el servidor desde la rama develop. Se instalaron las dependencias, se comprobó bcrypt y se reinició el servicio. Los registros confirmaron la conexión con MongoDB y el inicio del servidor.
 
-`/historial.html`
+También se comprobó que la página principal responde por HTTPS, que nginx comunica las solicitudes con Express y que la API rechaza las solicitudes protegidas cuando no se envía un token. Después de iniciar sesión, se pudo crear una cuenta de prueba, un artista y canciones desde la página. Además, se comprobó que los registros del historial permanecen después de reiniciar el backend.
 
-Tal como su nombre indica, permite ver las canciones que fueron marcadas como escuchadas (de momento solo de nombre), y con alpine, se puede
-mostrar y ocultar la tabla.
+### Cuenta de prueba para el profesor
 
-### Estadísticas
+- Nombre: Profe Condore
+- Correo: profecondoreprueba@hotmail.com
+- Contraseña: PruebaProfe
+- ID: 6b11c526698fbb69034f7ab0
 
-Ruta: 
+Para probar la aplicación, ingresar a [Regi Music](https://3.225.250.211/) e iniciar sesión con el correo y la contraseña indicados. Esta cuenta la creamos y la configuramos con artistas y canciones para su fácil entendimiento de la página.
 
-`/estadisticas.html`
+### Video de presentación
 
-Da la opción de ver que artistas han sido los mas escuchados recientemente, lo mismo con las canciones, gracias al alpine
-se puede ocultar y/o mostrar la tabla, de momento los datos son datos planos que no representan cifras reales, fueron ingresados mediante html.
-
-### Agregar Canción
-
-Ruta: 
-
-`/agregar-cancion.html`
-
-Es la versión actualizada de dashboard, en esta página se agregan nuevas canciones a la página (guardadas, de nuevo mediante localStorage),
-las canciones agregadas se ven reflejadas en el apartado de Mi Biblioteca. Está destinado a los usuarios con permiso de "artista" pero de momento
-es solo conceptual, cualquiera puede acceder a el aún.
-
-## JavaScript
-
-El proyecto utiliza JavaScript y Alpine.js para poder actualizar la interfaz sin necesidad de recargar la página en las operaciones implementadas.
-Los datos se gestionan mediante el orden básico de alpine necesario para los dominios como se explicó en ayudantía, controlador, servicio y repositorio.
-
-Entre las interacciones implementadas se encuentran:
-
-- Mostrar y ocultar la contraseña en el inicio de sesión.
-- Marcar y desmarcar canciones como escuchadas.
-- Mostrar y ocultar información adicional de los artistas.
-- Buscador que permite buscar artistas, playlists y canciones registradas.
-- Crear, editar y eliminar playlists.
-- Mostrar perfiles, filtrar por género y crear, editar o eliminar artistas.
-- Editar y eliminar canciones registradas en el dominio de biblioteca.
-- Mostrar y ocultar rankings en el dominio de estadísticas y en dashboard.
-
-## Organización
-
-Cada dominio y vista tiene sus respectivas cosas, como el buscador que le corresponde su archivo .js. Algunas vistas que hacen mas uso de Alpine y tienen mas exigencias presentan sus respectivos archivos repositorios, servicios y controladores. Para el PWA, manifest.json define la versión de aplicación instalable y el Service Worker gestiona lo necesario en caché, incluida la librería de alpine.js que permite su uso sin conexión.
-
-## Repositorio
-
-El proyecto usa un flujo de trabajo basado en ramas `feature/*`, para despues integrarlas a la rama `develop`.
-
-La rama `main` se utiliza para representar la versión final de la entrega.
+[Enlace al video de la Entrega 3: .](https://drive.google.com/file/d/17wzQtK1tRIjdPExbGcNw4tgMXmT3eQjh/view?usp=sharing)
+En el video presentado, se explica brevemente el funcionamiento de la página con lo solicitado de la entrega 3. Se mostró su funcionamiento con la cuenta entregada de pruebas al profesor (user: Profe Condore), un poco del CRUD básico también mencionado en la entrega 2, como se conecta a la API RESt y a MONGODB, y con que contaba la página (JWT, bcrypt, comunicación con API mediante solicitud HTTP, códigos de éxito y error: 200-401-403-404).
