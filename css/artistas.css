@@ -1,0 +1,203 @@
+.artistas .filtro-gen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-basis: 100%;
+    grid-column: 1 / -1;
+}
+
+.artistas .filtro-gen button {
+    width: auto;
+    height: auto;
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    cursor: pointer;
+    background-color: #1b642e;
+    border: none;
+    border-radius: 10px;
+    color: #ffffffff;
+    font-size: 16px;
+}
+#repertorio-de-artistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,280px),1fr));
+    gap: 20px;
+    align-items: start;
+    padding: 20px;
+    width: 100%;
+    min-width: 0;
+}
+#repertorio-de-artistas h2, #repertorio-de-artistas > p {
+    display: flex;
+    justify-content: center;
+    grid-column: 1 / -1;
+    width: 100%;
+}
+#repertorio-de-artistas article {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+#repertorio-de-artistas article img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    border-radius: 5px;
+}
+#repertorio-de-artistas article h2 {
+    font-size: 20px;
+    margin: 10px 0 5px;
+}
+#repertorio-de-artistas article h3 {
+    font-size: 18px;
+    margin: 10px 0 5px;
+}
+#repertorio-de-artistas article p {
+    font-size: 14px;
+    color: var(--color-busqueda-texto);
+    line-height: 1.4;
+}
+#estado-internet[hidden] {
+    display: none !important;
+}
+#repertorio-de-artistas > .filtro-gen{
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.artistas .fondo{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding: 20px;
+    overflow-y: auto;
+}
+.artistas .fondo button{
+    width: auto;
+    flex: 0 0 auto;
+    padding: 10px 15px;
+    background-color: #1b642e;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.artistas .fondo .panel-nuevo-artista{
+    width: 90%;
+    max-height: calc(100vh - 40px);
+    max-width: 400px;
+    overflow-y: auto;
+}
+
+.panel-nuevo-artista form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    background-color: var(--color-busqueda-fondo);
+    border-radius: 10px;
+}
+
+.panel-nuevo-artista h2{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-nuevo-artista .arriba-artistA{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.panel-nuevo-artista .arriba-artistA button{
+    background-color: #5b8578;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.panel-nuevo-artista input,
+.panel-nuevo-artista textarea{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-busqueda-borde);
+    border-radius: 5px;
+}
+
+.panel-nuevo-artista textarea{
+    min-height: 80px;
+    resize: vertical;
+}
+
+.panel-nuevo-artista button[type="submit"]{
+    padding: 10px;
+    background-color: #5b8578;
+    color: var(--color-busqueda-texto);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+#repertorio-de-artistas > .boton-agregar-artista {
+    grid-column: 1 / -1;
+    justify-self: center;
+    background-color: #1b642e;
+    color: white;
+    width: fit-content;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#repertorio-de-artistas > p[role="alert"] { 
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+
+    max-width: 420px;
+    padding: 12px 16px;
+
+    background-color: #7a2020;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#repertorio-de-artistas > #mensaje-perfil {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+
+    width: auto;
+    max-width: 90%;
+    padding: 12px 20px;
+
+    background-color: #1b642e;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+}

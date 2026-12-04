@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+    <title>Mi Biblioteca - Regi Music</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/biblioteca.css">
+    <link rel="stylesheet" href="css/movil.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="Icono-RMusic/RegiMusicIc.png">
+    <script defer src="libs/alpine.min.js"></script>
+
+</head>
+<body class="biblioteca">
+    
+    <header>
+        <div class="logo-titulo">
+        <img src="Icono-RMusic/RegiMusicIc.png" alt="" width="48" height="48">
+    
+        <h1>Regi Music</h1>
+        </div> 
+<div class="Barra-busqueda" x-data="buscador">
+    <label for="buscar-biblioteca" class="visual-oculto">
+        Buscar música
+    </label>
+
+    <input type="text" id="buscar-biblioteca" x-model="TEXtoBusque" placeholder="Buscar artistas, canciones..." class="Buscar">
+    <button type="button" x-on:click="BUScar()" class="Boton-buscar">Buscar</button>
+
+    <div class="resultados-busqueda" x-show="CArgando || eRRor !== '' || ResulTA.length > 0">
+        <template x-for="resultado in ResulTA">
+            <p x-text="resultado.nombre || resultado.titulo">
+                    
+            </p>
+        </template>
+
+        <p x-show="CArgando">Buscando...</p>
+        <p x-show="eRRor !== ''" x-text="eRRor"></p>
+
+    </div>
+
+</div>
+
+    </header>
+  
+     <nav >
+        <input type="checkbox" id="menu-movil" class="menu-toggle">
+        <label for="menu-movil" class="boton-menu">☰ Menú</label>  
+        <ul class="enlaces-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="biblioteca.html">Mi Biblioteca</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+            <li><a href="playlists.html">Playlists</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+        <section id="playlists-disponibles" x-data="biblioteca" x-on:offline.window="desconectar()" x-on:online.window="conectar()">
+            <p id="estado-internet" role="status" x-show="!conectado">
+                No posees conexión a internet. Revisa tu red o datos móviles.
+            </p>
+            <p role="status" x-show="cargando"> Cargando biblioteca. </p>
+            <p role="alert" x-show="error !== ''" x-text="error"></p>
+
+            <p role="status"x-show="!cargando && error === '' && canciones.length === 0">
+                No hay canciones guardadas en la biblioteca.
+            </p>
+            
+        <div class="fondo-editar-cancion" x-show="EDitandoLAcanci !== null">
+    <div class="panel-editar-cancion">
+            <div class="encabezado-edicion">
+                <h2>Editar canción</h2>
+                <button type="button" x-on:click="cedicion()">
+                    Cerrar
+                </button>
+            </div>  
+    <form x-on:submit.prevent="GUardaEDit()">
+
+        <p>
+            <label for="editar-titulo">Título de la canción:</label>
+            <input type="text" id="editar-titulo"
+           x-model="DAtosEDitadoS.titulo" required>
+        </p>
+
+        <p>
+            <label for="editar-artista">Artista:</label>
+            <input type="text" id="editar-artista"
+            x-model="DAtosEDitadoS.artista" required>
+        </p>
+
+        <p>
+            <label for="editar-album">Álbum:</label>
+            <input type="text" id="editar-album"
+            x-model="DAtosEDitadoS.album" required>
+        </p>
+
+        <p>
+        <label for="editar-duracion">Duración (mm:ss):</label>
+        <input type="text" id="editar-duracion"
+            x-model="DAtosEDitadoS.duracion"
+            pattern="\d{1,2}:\d{2}" required>
+        </p>
+
+        <p>
+            <label for="editar-portada">URL de la portada:</label>
+            <input type="url" id="editar-portada"
+            x-model="DAtosEDitadoS.portada" required>
+        </p>
+
+        <p>
+            <label for="editar-audio">Ruta del audio:</label>
+            <input type="text" id="editar-audio"
+                x-model="DAtosEDitadoS.audio"
+                placeholder="audios/prueba.mp3">
+        </p>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+    </div>
+        </div>
+            
+            <h2>Mi Biblioteca</h2>
+            <p>Explora tus canciones favoritas en Regi Music.</p>
+
+            <!-- Para hacer estas playlists, me basé en la estructura que sigue el profe en
+            referencia a las tablas (tables), para ser especifico, en el apartado de HTML 5 Semántico
+            página 5: Tablas de daMtos, para que mantengan el formato de "Canción - Artista - Album - Duración" -->
+
+            <button type="button" class="boton-estado" x-on:click="altdesactivadas()">
+                Mostrar/Ocultar canciones desactivadas
+            </button>
+
+            <button type="button" class="boton-estado" x-on:click="altfavoritas()"
+            x-text="msolofavoritas ? 'Mostrar todas las canciones' : 'Mostrar solo favoritas'">
+            </button>
+        
+            <div class="scroll-contenedor">
+            <table class="scroll" tabindex="0">
+                    <caption> Canciones disponibles</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Canción</th>
+                            <th scope="col">Artista</th>
+                            <th scope="col">Álbum</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Favoritos</th>
+                            <th scope="col" class="cola">Agregar a la cola</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template x-for="cancion in cancvisibles" :key="cancion.id"> 
+                            <tr>
+                                <td x-text="cancion.titulo"></td>
+                                <td x-text="cancion.artista"></td>
+                                <td x-text="cancion.album"></td>
+                                <td x-text="cancion.duracion"></td>
+                                
+                                <td class="acciones-cancion">
+                                <button type="button" class="botton-escuchar" x-on:click="cambescuchada(cancion.id)"
+                                    x-text="textoescuchada(cancion.id)">
+                                </button>
+
+                                <button type="button" class="botton-favorito" x-on:click="cambfavorito(cancion.id)"
+                                    x-text="textofavorito(cancion.id)">
+                                </button>
+                                
+                                <button type="button" class="botton-editar"  x-on:click="eDitaCAnci(cancion)"> 
+                                   Editar cancion
+                                </button>
+
+                                <button type="button" class="botton-eliminar" x-on:click="ELiminCAnci(cancion.id)"> 
+                                    Eliminar cancion
+                                </button>
+
+                                <button type="button" class="boton-estado" x-on:click="cestcancion(cancion.id)"
+                                    x-text="textoestado(cancion.activo)">
+                                </button>
+                            
+                                </td>
+                                
+                                <td class="cola">
+                                <input type="checkbox" :value="cancion.titulo" x-model="seleccionadas">
+                                </td>
+
+                            </tr>
+                        </template>
+                            
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                Canciones en la cola:
+                <span x-text="seleccionadas.length"></span>
+            </p>
+            <ol>
+                <template x-for="cancion in seleccionadas" x-bind:key="cancion">
+                    <li x-text="cancion"></li>
+                </template>
+            </ol>
+
+            <a href="agregar-cancion.html" class="boton-agregar-cancion">
+            + Agregar canción
+            </a>
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>Todos los derechos reservados &copy; 2026 Regi Music Grupo 4</p>
+    </footer>
+
+    <script src="repo-base.js"></script>
+    <script src="biblioteca.js"></script>
+    <script src="repo-artistas.js"></script>
+    <script src="servi-artistas.js"></script>
+    <script src="contr-artistas.js"></script>
+    <script src="compo-artistas.js"></script>
+    <script src="artistas.js"></script>
+    <script src="buscador.js"></script>
+    <script src="repo-biblioteca.js"></script>
+    <script src="servi-biblioteca.js"></script>
+    <script src="repo-playlist.js"></script>
+    <script src="servi-playlists.js"></script>
+    <script src="compo-playlists.js"></script>
+    <script src="compo.js"></script>
+
+    <script>
+        if("serviceWorker" in navigator)
+        {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+</body>
+</html>

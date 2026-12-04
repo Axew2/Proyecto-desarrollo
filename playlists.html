@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+    content="width=device-width, initial-scale=1">
+    <title>Playlists - Regi Music</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movil.css">
+    <link rel="stylesheet" href="css/playlist.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="Icono-RMusic/RegiMusicIc.png">
+    <script defer src="libs/alpine.min.js"></script>
+</head>
+<body class="biblioteca playlists">
+
+    <header>
+        <div class="logo-titulo">
+        <img src="Icono-RMusic/RegiMusicIc.png" alt="" width="48" height="48">
+    
+        <h1>Regi Music</h1>
+        </div> 
+        
+    <div class="Barra-busqueda" x-data="buscador">
+        <label for="buscar-playlists" class="visual-oculto">
+            Buscar música
+        </label>
+
+        <input type="text" id="buscar-playlists" x-model="TEXtoBusque" placeholder="Buscar artistas, canciones..." class="Buscar">
+        <button type="button" x-on:click="BUScar()" class="Boton-buscar">Buscar</button>
+
+        <div class="resultados-busqueda">
+            <template x-for="resultado in ResulTA">
+                <p x-text="resultado.nombre || resultado.titulo">
+                    
+                </p>
+            </template>
+
+            <p x-show="CArgando">Buscando...</p>
+            <p x-show="eRRor !== ''" x-text="eRRor"></p>
+
+        </div>
+    </div>
+
+    </header>
+   <nav >
+        <input type="checkbox" id="menu-movil" class="menu-toggle">
+        <label for="menu-movil" class="boton-menu">☰ Menú</label>  
+        <ul class="enlaces-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="biblioteca.html">Mi Biblioteca</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+            <li><a href="playlists.html">Playlists</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+
+    </nav>
+
+    <main x-data="repeplaylists">
+            <section>
+            <p id="estado-internet" role="status" hidden>
+                No posees conexión a internet. Revisa tu red o datos móviles.
+            </p>
+            <p role="status" x-show="cargando"> Las playlist están cargandose </p>
+            <p role="alert" x-show="error !== ''" x-text="error"></p>
+            <p role="status" x-show="!cargando && error === '' && playlists.length === 0"> Sin playlist en este momento. </p>
+
+
+            <h2>Mis Playlists</h2>
+            <p>Organiza tus canciones favoritas en listas personalizadas por ti mismo.</p>
+            <div class="recuadro-playlist">
+            <table class="scroll">
+                <caption>Playlists disponibles</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Canciones</th>
+                        <th scope="col">Contenido</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id = "tabla-playlists-body">
+                    <template x-for="playlist in playlists" :key="playlist.id">
+                        <tr>
+                            <th scope="row" x-text="playlist.titulo"></th>
+                            <td x-text="playlist.canciones.length"></td>
+                            <td x-text="playlist.canciones.join(', ')"></td>
+                            <td class ="acciones-playlist playlist-accion">
+                                <button type="button" class="boton-editar"
+                                x-on:click="aeditar(playlist)">Editar</button>
+                                <button type="button" class="boton-eliminar"
+                                x-on:click="eliminarplay(playlist.id)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+            </div>
+            <button type="button" class="nueva-playlist" x-on:click="acrear()"> Nueva Playlist </button>
+        </section>
+        
+        <div class="fondo" x-show="vplaylist">
+            <section class="formulario-playlist">
+                <div class="arriba-playlist">
+                    <h2 x-text="peditando ? 'Editar Playlist' : 'Crear Playlist'"></h2>
+                    <button type="button" x-on:click="vplaylist = false"> Cerrar </button>
+                </div>
+
+                <form x-on:submit.prevent="gform()">
+                    <label for="nombre-playlist">Nombre de la playlist</label>
+                    <input type="text" id="nombre-playlist" name="nombre-playlist" x-model="nplaylist" required>
+                    <fieldset>
+                        <legend>Seleccionar canciones</legend>
+                        <p x-show="cancdisponibles.length === 0">
+                            No hay canciones disponibles en Biblioteca.
+                        </p>
+                        <template x-for="cancion in cancdisponibles" :key="cancion.id">
+                            <label>
+                                <input type="checkbox" :value="cancion.titulo" x-model="seleccanciones">
+                                <span x-text="cancion.titulo"></span>
+                            </label>
+                        </template>
+                    </fieldset>
+                    <button type="submit" x-text="peditando ? 'Guardar cambios' : 'Crear Playlist'"></button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Todos los derechos reservados &copy; 2026 Regi Music Grupo 4</p>
+    </footer>
+    
+    <script src="repo-base.js"></script>
+    <script src="repo-playlist.js"></script>
+    <script src="servi-playlists.js"></script>
+    <script src="contr-playlists.js"></script>
+    <script src="compo-playlists.js"></script>
+    <script src="compo-artistas.js"></script>
+    <script src="repo-artistas.js"></script>
+    <script src="servi-artistas.js"></script>
+    <script src="contr-artistas.js"></script>
+    <script src="repo-biblioteca.js"></script>
+    <script src="servi-biblioteca.js"></script>
+    <script src="artistas.js"></script>
+    <script src="buscador.js"></script>
+    <script src="compo.js"></script>
+
+    <script>
+        if("serviceWorker" in navigator)
+        {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+
+    <script>
+        const aviso = document.getElementById("estado-internet");
+
+        if(navigator.onLine == false)
+        {
+            aviso.hidden = false;
+        }
+        
+        window.addEventListener("offline", function() {
+            aviso.hidden = false;
+        });
+
+        window.addEventListener("online", function() {
+            aviso.hidden = true;
+        });
+    </script>
+    
+</body>
+</html>

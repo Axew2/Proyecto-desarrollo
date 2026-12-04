@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regi Music</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/movil.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="Icono-RMusic/RegiMusicIc.png">
+    <script defer src="libs/alpine.min.js"></script>
+</head>
+
+<body class="inicio" x-data="inicio">
+    <header>
+        <div class="logo-titulo">
+        <img src="Icono-RMusic/RegiMusicIc.png" alt="" width="48" height="48">
+    
+        <h1>Regi Music</h1>
+        </div>   <!-- Espacio disponible para poner lo básico, un logo a lo soundcloud,
+        barrita de busqueda y opciones de sesión y de configuración.-->
+        
+<div class="Barra-busqueda " x-data="buscador">
+    <label for="buscar-inicio" class="visual-oculto">
+        Buscar música
+    </label>
+
+    <input type="text" id="buscar-inicio" placeholder="Buscar artistas, canciones..." class="Buscar"
+    x-model="TEXtoBusque">
+    <button type="button" x-on:click="BUScar()" class="Boton-buscar">Buscar</button>
+
+    <div class="resultados-busqueda" x-show="CArgando || eRRor !== '' || ResulTA.length > 0">
+        <template x-for="resultado in ResulTA">
+            <p x-text="resultado.nombre || resultado.titulo">
+                    
+            </p>
+        </template>
+
+        <p x-show="CArgando">Buscando...</p>
+        <p x-show="eRRor !== ''" x-text="eRRor"></p>
+
+    </div>
+
+</div>
+
+    </header>
+
+    <!-- Damos paso a que el usuario navegue por el sitio con accesos rápidos clásicos. -->
+   <nav >
+        <input type="checkbox" id="menu-movil" class="menu-toggle">
+        <label for="menu-movil" class="boton-menu">☰ Menú</label>  
+        <ul class="enlaces-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="biblioteca.html">Mi Biblioteca</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+            <li><a href="playlists.html">Playlists</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+    </nav>
+    <!-- Asignamos el main a la página princpal, que el usuario vea lo que suena ultimamente
+    ya sean artistas o canciones. Oye, recuerden que los h son índices, no tipos de tamaño. -->
+
+    <main>
+        <!-- artistaSeleccionado una sola variable, no hace falta crear más ya que cambia según el artista seleccionado. -->
+        <section id="artista-destacado">
+            <p id="estado-internet" role="status" hidden>
+                No posees conexión a internet. Revisa tu red o datos móviles.
+            </p>
+
+            <h2>Artista Destacado</h2>
+            <p>Revisa quien suena últimamente en Regi Music.</p>
+            <div class="Botones-destacados">
+                <template x-for="artista in artistas" :key="artista.id">
+                    <button type="button"
+                        x-on:click="SEleccionaArtis(artista.id)"
+                        x-text="artista.nombre">
+                    </button>
+                </template>
+            </div>
+
+            <p x-show="artistas.length === 0">
+                No hay artistas disponibles.
+            </p>
+
+            <template x-for="artista in artistas" :key="artista.id">
+                <article x-show="SElecArtistA === artista.id">
+                    <h3 x-text="artista.nombre"></h3>
+
+                    <img x-bind:src="artista.imagen"
+                        x-bind:alt="artista.nombre">
+
+                    <p>
+                        Género: <span x-text="artista.generos"></span>
+                    </p>
+
+                    <p x-text="artista.descripcion"></p>
+
+                    <a href="artistas.html" class="boton-estado">Ver perfil</a>
+                </article>
+            </template>
+        </section>
+
+        <section id="canciones-populares">
+        <h2>Canciones destacadas</h2>
+
+        <p x-show="canciones.length === 0">
+            No hay canciones disponibles en este momento.
+        </p>
+
+        <div class="Botones-destacados">
+            <template x-for="cancion in canciones" :key="cancion.id">
+                <button type="button" x-on:click="mostrardestacada(cancion.id)" x-text="cancion.titulo">
+                </button>
+            </template>
+        </div>
+
+        <template x-for="cancion in canciones" :key="cancion.id">
+            <article x-show="scancionvista === cancion.id">
+                <h3 x-text="cancion.titulo"></h3>
+
+                <img x-show="cancion.portada" x-bind:src="cancion.portada" x-bind:alt="'Portada de ' + cancion.titulo">
+                <p>
+                    Artista: <span x-text="cancion.artista"></span>
+                </p>
+                <p>
+                    Álbum: <span x-text="cancion.album"></span>
+                </p>
+                <p>
+                    Duración: <span x-text="cancion.duracion"></span>
+                </p>
+                <button type="button" x-on:click="escCancion(cancion.id)">
+                    Escuchar
+                </button>
+            </article>
+        </template>
+    </section>
+    </main>
+
+    <!-- Tipo spotify, que el aside sea la barra lateral donde aparece la lista de espera,
+    de paso a la visualización del logo de la canción, etc., de momento solo pongamos lista
+    de espera. -->
+    
+    <aside>
+        <h2>Lista de Espera</h2>
+        <p>De momento se encuentra todo vacío... !Busca algo para alegrar tu día!</p>
+    </aside>
+
+   <footer class="reproductor">
+        <audio id="audio-reproductor" x-ref="areproductor" controls preload="metadata">
+            Tu navegador no admite reproducción de audio.
+        </audio>
+
+        <div class="reproducir-cancion"> <p x-text="canactual ? canactual.titulo : 'Sin canción seleccionada'"></p>
+            <p x-text="canactual ? canactual.artista : 'Sin artista'"></p>
+        </div>
+    
+        <div class="reproducir-botones">
+            <button type="button" x-on:click="reproducir()">
+                Reproducir
+            </button>
+            <button type="button" x-on:click="pausar()">
+                Pausar
+            </button>
+            <button type="button" x-on:click="siguiente()">
+                Siguiente
+            </button>
+        </div>    
+    </footer>
+
+    <!-- Se agrega la parte necesaria que pide el Service Worker que acabo de crear, pregunta si el navegador es compatible con el service worker,
+    en caso de serlo, prueba a registrarse en la ruta del sw que cree. Claudito -->
+    <script>
+        if("serviceWorker" in navigator)
+        {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+        
+    <script>
+        const aviso = document.getElementById("estado-internet");
+
+        if(navigator.onLine == false)
+        {
+            aviso.hidden = false;
+        }
+        
+        window.addEventListener("offline", function() {
+            aviso.hidden = false;
+        });
+
+        window.addEventListener("online", function() {
+            aviso.hidden = true;
+        });
+    </script>
+
+    <script src="repo-base.js"></script>
+    <script src="compo-artistas.js"></script>
+    <script src="repo-artistas.js"></script>
+    <script src="servi-artistas.js"></script>
+    <script src="repo-biblioteca.js"></script>
+    <script src="servi-biblioteca.js"></script>
+    <script src="buscador.js"></script>
+    <script src="iniciio.js"></script>
+    <script src="repo-playlist.js"></script>
+    <script src="servi-playlists.js"></script>
+    <script src="compo-playlists.js"></script>
+    <script src="repo-historial.js"></script>
+    <script src="servi-historial.js"></script>
+    <script src="compo.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Regi Music</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movil.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="Icono-RMusic/RegiMusicIc.png">
+    <script defer src="libs/alpine.min.js"></script>
+</head>
+
+<body class="dashboard">
+    <header>
+        <div class="logo-titulo">
+            <img src="Icono-RMusic/RegiMusicIc.png" alt="" width="48" height="48">
+            <h1>Regi Music</h1>
+        </div>
+    </header>
+
+    <nav>
+        <input type="checkbox" id="menu-movil" class="menu-toggle">
+        <label for="menu-movil" class="boton-menu">☰ Menú</label>
+
+        <ul class="enlaces-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="biblioteca.html">Mi Biblioteca</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+            <li><a href="playlists.html">Playlists</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+    </nav>
+
+    <!-- vpanel = Ver panel. -->
+
+    <main>
+        <section id="seccion-gestion-admin" x-data="dashboard">
+
+            <p id="estado-internet" role="status" hidden>
+                No posees conexión a internet. Revisa tu red o datos móviles.
+            </p>
+
+            <h2>Panel de Administrador:</h2>
+
+            <p>Administrador, desde aquí puedes ver el estado de Regi Music.</p>
+
+            <button type="button" class="boton-estado" x-on:click="altpanel()"
+                x-text="vpanel ? 'Ocultar Panel de Administrador' : 'Mostrar Panel de Administrador'">
+            </button>
+
+            <div x-show="vpanel">
+                <h3>Estado del servidor</h3>
+                <p>No se puede verificar.</p>
+            </div>
+
+            <div x-show="vpanel">
+                <h3>Usuarios registrados</h3>
+                <p>Sin datos recopilados.</p>
+            </div>
+
+            <div x-show="vpanel">
+                <h3>Usuarios conectados</h3>
+                <p>Sin datos recopilados.</p>
+            </div>
+
+            <div x-show="vpanel">
+                <h3>Canciones registradas</h3>
+
+                <p role="status" x-show="cargando">
+                    Cargando canciones...
+                </p>
+
+                <p role="alert" x-show="error !== ''" x-text="error"></p>
+
+                <p x-show="!cargando && error === ''" x-text="cantcanciones"></p>
+            </div>
+
+            <div x-show="vpanel">
+                <h3>Artistas registrados</h3>
+                <p role="status" x-show="cargando"> Cargando artistas... </p>
+                <p role="alert" x-show="error !== ''" x-text="error"></p>
+                <p x-show="!cargando && error === ''" x-text="cantartistas"> </p>
+            </div>
+
+            <div x-show="vpanel">
+                <h3>Administración del catálogo</h3>
+                <div class="enlaces-admin">
+                    <a href="artistas.html" class="boton-estado">
+                        Administrar artistas
+                    </a>
+
+                    <a href="biblioteca.html" class="boton-estado">
+                        Administrar canciones
+                    </a>
+
+                    <a href="agregar-cancion.html" class="boton-estado">
+                        Agregar canción
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Todos los derechos reservados &copy; 2026 Regi Music Grupo 4</p>
+    </footer>
+
+    <script>
+        if("serviceWorker" in navigator)
+        {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+
+    <script>
+        const aviso = document.getElementById("estado-internet");
+
+        if(navigator.onLine == false)
+        {
+            aviso.hidden = false;
+        }
+
+        window.addEventListener("offline", function() {
+            aviso.hidden = false;
+        });
+
+        window.addEventListener("online", function() {
+            aviso.hidden = true;
+        });
+    </script>
+
+    <script src="repo-base.js"></script>
+    <script src="compo-artistas.js"></script>
+    <script src="repo-artistas.js"></script>
+    <script src="servi-artistas.js"></script>
+    <script src="repo-biblioteca.js"></script>
+    <script src="servi-biblioteca.js"></script>
+    <script src="contr-dashboard.js"></script>
+    <script src="compo.js"></script>
+</body>
+</html>

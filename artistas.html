@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+    <title>Artistas - Regi Music</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movil.css">
+    <link rel="stylesheet" href="css/artistas.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="Icono-RMusic/RegiMusicIc.png">
+    <script defer src="libs/alpine.min.js"></script>
+
+</head>
+
+<body class="artistas">
+    <header>
+        <div class="logo-titulo">
+        <img src="Icono-RMusic/RegiMusicIc.png" alt="" width="48" height="48">
+    
+        <h1>Regi Music</h1>
+        </div> 
+        <div class="Barra-busqueda" x-data="buscador">
+        <label for="buscar-artistas" class="visual-oculto">
+        Buscar música
+        </label>
+
+        <input type="text" id="buscar-artistas" x-model="TEXtoBusque" placeholder="Buscar artistas, canciones..." class="Buscar">
+        <button type="button" x-on:click="BUScar()" class="Boton-buscar">Buscar</button>
+
+        <div class="resultados-busqueda" x-show="CArgando || eRRor !== '' || ResulTA.length > 0">
+            <template x-for="resultado in ResulTA">
+                <p x-text="resultado.nombre || resultado.titulo">
+                    
+                </p>
+            </template>
+
+            <p x-show="CArgando">Buscando...</p>
+            <p x-show="eRRor !== ''" x-text="eRRor"></p>
+
+        </div>
+
+        </div>
+    </header>
+    <nav>
+        <input type="checkbox" id="menu-movil" class="menu-toggle">
+        <label for="menu-movil" class="boton-menu">☰ Menú</label>  
+        <ul class="enlaces-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="artistas.html">Artistas</a></li>
+            <li><a href="biblioteca.html">Mi Biblioteca</a></li>
+            <li><a href="login.html">Iniciar Sesión</a></li>
+            <li><a href="playlists.html">Playlists</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="estadisticas.html">Estadísticas</a></li>
+        </ul>
+    </nav>
+        
+
+    <main>
+        
+        <section id="repertorio-de-artistas" x-data="repeartistas" 
+        x-on:cambiar-estado-artista="cambiarestartista($event.detail)" x-on:editar-artista="eDitaARtista($event.detail)"
+        x-on:eliminar-artista="eliminarartista($event.detail)">
+        
+        
+        <p id="estado-internet" role="status" hidden>
+                No posees conexión a internet. Revisa tu red o datos móviles.
+            </p>
+            <p role="status" x-show="cargando">Los artistas están cargandose.</p>
+            <p role="alert" x-show="error !== ''" x-text="error"></p>
+            <p role="status" x-show="!cargando && error === '' && artistas.length === 0">Sin artistas en este momento.</p>
+                        
+            <h2>Repertorio de Artistas</h2>
+
+
+            <p>Explora nuestra colección de artistas disponibles en Regi Music.</p>
+            <!-- ando configurando el boton de agregar artista para el CRUD, aparte de hacer que se cierre y se abra :b -- Basti -->
+
+            <div class="fondo" x-show="muestraFormu"> <!-- Esto es el formulario -->
+                <div class="panel-nuevo-artista">
+                    
+                    <div class="arriba-artistA">
+                        <h3> Completa la información de tu artista favorito </h3> 
+                        <button type="button" x-on:click="cerrarFormu()">
+                            Cerrar
+                        </button>
+                    </div>
+
+                    <form x-on:submit.prevent="agregarALNuevoArtista()">
+                        <label for="Nombre-artista">Nombre del artista: </label>
+                        <input type="text" id="Nombre-artista" x-model="nUevoArtis.nombre" required> 
+                        
+                        <label for="genero-artista">Género del artista: </label>
+                        <input type="text" id="genero-artista" x-model="nUevoArtis.generoTExto" required>
+                    
+                        <label for="imagen-artista">Imagen del artista: </label>
+                        <input type="text" id="imagen-artista" x-model="nUevoArtis.imagen" required>
+                    
+                        <label for="biografia-artista">Biografía del artista: </label>
+                        <textarea
+                            id="biografia-artista"
+                            x-model="nUevoArtis.biografia"
+                            required>
+                        </textarea>
+
+                        <label for="descripcion-artista">Descripción del artista: </label>
+                        <textarea
+                            id="descripcion-artista"
+                            x-model="nUevoArtis.descripcion"                        
+                            required>
+                        </textarea>
+                    
+                        <button type="submit"> Guardar artista </button> 
+                    </form>
+                </div>
+            </div>
+
+            <!-- Los pongo en un div ya que así solo se veía horrible :V, tengo que adaptarlo con el css igual. -->
+            <div class="filtro-gen">
+                <button type="button" x-on:click="seleccionargene('todos')">
+                    Todos
+                </button>
+                
+                <!-- gen in gendispo es: Por cada género que exista en gendispo haz x (en este caso crear un botón). -->
+                <template x-for="gen in gendispo" :key="gen">
+                    <button type="button" x-on:click="seleccionargene(gen)" x-text="gen"></button>
+                </template>
+            </div>
+
+            <!-- Borré todos los articles anteriores en los q me demoré hora escribiendo y haciendo
+            en la entrega 1 ToT, estos son más automáticos, se crean por cada artista que haya
+            en el array. -Claudito. )-->
+            
+            <button type="button" class="boton-estado" x-on:click="altdesactivados()"
+                x-text="mdesactivados ? 'Ocultar artistas desactivados' : 'Mostrar artistas desactivados'">
+            </button>
+            
+            <template x-for="artista in artvisibles" :key="artista.id">
+                <article x-data="perfilartista">
+                
+                <h3 x-text="artista.nombre"></h3>
+                <img :src="artista.imagen" :alt="'Imagen de ' + artista.nombre">
+                    
+                    <p>
+                        Género:
+                        <span x-text="artista.generos.join(', ')"></span>
+                    </p>
+                    
+                    <p x-text="artista.descripcion"></p>
+                    
+                    <button type="button" x-on:click="altperfil()" x-text="textoboton">
+                    </button>
+                    
+                    <button type="button" x-on:click="pedicion(artista)">
+                        Editar artista
+                    </button>
+                    
+                    <button type="button" x-on:click="avisarestado(artista.id)"
+                        x-text="textoestado(artista.activo)">
+                    </button>
+
+                    <button type="button" x-on:click="pedeliminar(artista.id)">
+                        Eliminar artista
+                    </button>
+                    
+                    <p
+                        x-show="mostrarperfil"
+                        x-text="artista.biografia">
+                    </p>
+
+                </article>
+            </template>
+
+                <button type="button" class="boton-agregar-artista" 
+                    x-on:click="ABroArtistaNUEvo()">
+                    Agregar artista
+                </button>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Todos los derechos reservados &copy; 2026 Regi Music Grupo 4</p>
+    </footer>
+
+    <script src="repo-base.js"></script>
+    <script src="repo-artistas.js"></script>
+    <script src="servi-artistas.js"></script>
+    <script src="contr-artistas.js"></script>
+    <script src="compo-artistas.js"></script>
+    <script src="artistas.js"></script>
+    <script src="buscador.js"></script>
+    <script src="repo-biblioteca.js"></script>
+    <script src="servi-biblioteca.js"></script>
+    <script src="repo-playlist.js"></script>
+    <script src="servi-playlists.js"></script>
+    <script src="compo-playlists.js"></script>
+    <script src="compo.js"></script>
+    
+    <script>
+        if("serviceWorker" in navigator)
+        {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+
+    <script>
+        const aviso = document.getElementById("estado-internet");
+
+        if(navigator.onLine == false)
+        {
+            aviso.hidden = false;
+        }
+        
+        window.addEventListener("offline", function() {
+            aviso.hidden = false;
+        });
+
+        window.addEventListener("online", function() {
+            aviso.hidden = true;
+        });
+    </script>
+
+</body>
+</html>
